@@ -96,20 +96,22 @@
         .benefit-list li::before { content: "✓"; color: var(--rose-text); font-weight: 700; font-size: 16px; }
         .center-cta { text-align: center; }
 
-        /* Occasions Strip */
+        /* Occasions Continuous Slider */
         .occasions-sec { padding: 45px 0 20px; }
         .sec-heading { text-align: center; font-size: 23px; margin-bottom: 24px; }
         .occasion-row {
-            display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+            display: flex; gap: 14px; overflow-x: auto;
             padding-bottom: 8px; scrollbar-width: none;
+            cursor: grab; user-select: none; touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
         }
         .occasion-row::-webkit-scrollbar { display: none; }
+        .occasion-row:active { cursor: grabbing; }
         .occasion-tile {
             position: relative; flex: 0 0 185px; height: 225px; border-radius: 12px;
             overflow: hidden; cursor: pointer; border: 1px solid var(--border-soft);
-            scroll-snap-align: start;
         }
-        .occasion-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.3s; }
+        .occasion-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.3s; pointer-events: none; }
         .occasion-tile:hover img { transform: scale(1.04); }
         .occasion-label {
             position: absolute; bottom: 12px; left: 12px;
@@ -161,7 +163,8 @@
         .cards-slider {
             display: flex; gap: 18px; overflow-x: auto;
             padding: 4px 2px 14px; scrollbar-width: none;
-            cursor: grab; user-select: none;
+            cursor: grab; user-select: none; touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
         }
         .cards-slider::-webkit-scrollbar { display: none; }
         .cards-slider:active { cursor: grabbing; }
@@ -184,7 +187,7 @@
             border: 5px solid #2a2525; border-bottom: none;
             border-radius: 24px 24px 0 0; overflow: hidden;
         }
-        .phone-shell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .phone-shell img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 
         .inv-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
         .inv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
@@ -223,23 +226,25 @@
         }
         .reviewer-name { font-family: 'Noto Serif Armenian', serif; font-size: 14px; letter-spacing: 1px; }
 
-        /* Blog Horizontal Slider */
+        /* Blog Continuous Slider */
         .blog-sec { padding: 45px 0 25px; }
         .blog-slider {
-            display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
-            padding-bottom: 12px; scrollbar-width: none; cursor: grab;
+            display: flex; gap: 16px; overflow-x: auto;
+            padding-bottom: 12px; scrollbar-width: none;
+            cursor: grab; user-select: none; touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
         }
         .blog-slider::-webkit-scrollbar { display: none; }
         .blog-slider:active { cursor: grabbing; }
         .blog-card {
-            flex: 0 0 220px; scroll-snap-align: start;
+            flex: 0 0 220px;
             text-decoration: none; color: var(--text-main); display: flex; flex-direction: column;
         }
         .blog-thumb {
             width: 100%; height: 250px; border-radius: 10px; overflow: hidden;
             border: 1px solid var(--border-soft); margin-bottom: 10px; background: var(--bg-rose);
         }
-        .blog-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.3s; }
+        .blog-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.3s; pointer-events: none; }
         .blog-card:hover .blog-thumb img { transform: scale(1.04); }
         .blog-title { font-size: 13px; line-height: 1.45; color: var(--text-main); }
 
@@ -292,7 +297,7 @@
             display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px;
         }
 
-        /* Animated Radial Contact Widget (FB, IG, WA, TG + Help hides when open) */
+        /* Animated Radial Contact Widget */
         .widget-wrap {
             position: fixed; bottom: 22px; right: 20px; z-index: 200;
             width: 56px; height: 122px;
@@ -316,7 +321,6 @@
         .s-btn svg { width: 21px; height: 21px; fill: currentColor; }
         .s-btn:hover { background: var(--bg-rose); }
 
-        /* Radial positions matching video_1.mp4 */
         .social-orbit.open .s-fb {
             opacity: 1;
             transform: translate(0px, -58px) scale(1);
@@ -416,31 +420,11 @@
         </div>
     </section>
 
+    <!-- 1. Հրավիրատոմսեր ըստ առիթի (Continuous Rotate + Swipe) -->
     <section class="occasions-sec" id="occasions">
         <div class="container">
             <h2 class="sec-heading">ՀՐԱՎԻՐԱՏՈՄՍԵՐ ԸՍՏ ԱՌԻԹԻ</h2>
-            <div class="occasion-row">
-                <div class="occasion-tile" onclick="openOccasionPage('wedding', 'ՀԱՐՍԱՆԵԿԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՈՃԱԿԱՆ ԵՎ ՅՈՒՐՕՐԻՆԱԿ ԴԻԶԱՅՆՈՎ')">
-                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80" alt="Հարսանիք">
-                    <span class="occasion-label">Հարսանիք</span>
-                </div>
-                <div class="occasion-tile" onclick="openOccasionPage('birthday', 'ԾՆՆԴՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ԱՆՀԱՏԱԿԱՆՈՒԹՅՈՒՆ ՁԵՐ ՏՈՆԻ ՀԱՄԱՐ')">
-                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500&q=80" alt="Ծնունդ">
-                    <span class="occasion-label">Ծնունդ</span>
-                </div>
-                <div class="occasion-tile" onclick="openOccasionPage('christening', 'ՄԿՐՏՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՆՈՒՐԲ ԵՎ ԱՆՀԱՏԱԿԱՆ ԴԻԶԱՅՆՈՎ')">
-                    <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=80" alt="Մկրտություն">
-                    <span class="occasion-label">Մկրտություն</span>
-                </div>
-                <div class="occasion-tile" onclick="openOccasionPage('engagement', 'ՆՇԱՆԱԴՐՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՍԻՐՈ ՊԱՏՄՈՒԹՅՈՒՆ ԱՌԱՋԻՆ ՔԱՅԼԸ')">
-                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&q=80" alt="Նշանդրեք">
-                    <span class="occasion-label">Նշանադրություն</span>
-                </div>
-                <div class="occasion-tile" onclick="openOccasionPage('corporate', 'ԿՈՐՊՈՐԱՏԻՎ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՁԵՐ ՄԻՋՈՑԱՌՄԱՆ ՀԱՄԱՐ')">
-                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=500&q=80" alt="Կորպորատիվ">
-                    <span class="occasion-label">Կորպորատիվ</span>
-                </div>
-            </div>
+            <div class="occasion-row" id="occasion-row"></div>
         </div>
     </section>
 
@@ -455,7 +439,7 @@
         </div>
     </section>
 
-    <!-- Horizontal Continuous Left-Scrolling Slider -->
+    <!-- 2. Վեբ հրավիրատոմսերի օրինակներ (Continuous Rotate + Swipe) -->
     <section class="catalog-sec" id="catalog">
         <div class="container">
             <h2 class="dynamic-banner-title">ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐԻ ՕՐԻՆԱԿՆԵՐ</h2>
@@ -477,7 +461,7 @@
         </div>
     </section>
 
-    <!-- Blog Horizontal Slider -->
+    <!-- 3. Բլոգ (Continuous Rotate + Swipe) -->
     <section class="blog-sec" id="blog">
         <div class="container">
             <h2 class="sec-heading">ԲԼՈԳ</h2>
@@ -582,6 +566,39 @@
 
     <script>
         const WA_PHONE = "37400000000"; // Փոխիր քո համարով (առանց +)
+
+        const occasionItems = [
+            {
+                cat: "wedding",
+                label: "Հարսանիք",
+                title: "ՀԱՐՍԱՆԵԿԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՈՃԱԿԱՆ ԵՎ ՅՈՒՐՕՐԻՆԱԿ ԴԻԶԱՅՆՈՎ",
+                img: "https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80"
+            },
+            {
+                cat: "birthday",
+                label: "Ծնունդ",
+                title: "ԾՆՆԴՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ԱՆՀԱՏԱԿԱՆՈՒԹՅՈՒՆ ՁԵՐ ՏՈՆԻ ՀԱՄԱՐ",
+                img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500&q=80"
+            },
+            {
+                cat: "christening",
+                label: "Մկրտություն",
+                title: "ՄԿՐՏՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՆՈՒՐԲ ԵՎ ԱՆՀԱՏԱԿԱՆ ԴԻԶԱՅՆՈՎ",
+                img: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=80"
+            },
+            {
+                cat: "engagement",
+                label: "Նշանադրություն",
+                title: "ՆՇԱՆԱԴՐՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՍԻՐՈ ՊԱՏՄՈՒԹՅՈՒՆ ԱՌԱՋԻՆ ՔԱՅԼԸ",
+                img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&q=80"
+            },
+            {
+                cat: "corporate",
+                label: "Կորպորատիվ",
+                title: "ԿՈՐՊՈՐԱՏԻՎ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՁԵՐ ՄԻՋՈՑԱՌՄԱՆ ՀԱՄԱՐ",
+                img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=500&q=80"
+            }
+        ];
 
         const invitations = [
             {
@@ -718,57 +735,116 @@
             `;
         }
 
+        function renderOccasions() {
+            const row = document.getElementById("occasion-row");
+            const doubled = [...occasionItems, ...occasionItems];
+            row.innerHTML = doubled.map(item => `
+                <div class="occasion-tile" onclick="if(!window.__wasDragging) openOccasionPage('${item.cat}', '${item.title}')">
+                    <img src="${item.img}" alt="${item.label}" draggable="false">
+                    <span class="occasion-label">${item.label}</span>
+                </div>
+            `).join("");
+        }
+
         function renderSliderCards() {
             const slider = document.getElementById("cards-slider");
-            // Duplicate cards once for seamless continuous left scroll
             const doubled = [...invitations, ...invitations];
             slider.innerHTML = doubled.map(item => `<div class="inv-card">${buildCardHTML(item)}</div>`).join("");
         }
 
-        // Continuous left scroll + touch/mouse swipe support
-        function initContinuousCatalogScroll() {
-            const slider = document.getElementById("cards-slider");
+        function drawBlog() {
+            const slider = document.getElementById("blog-slider");
+            const doubled = [...blogPosts, ...blogPosts];
+            slider.innerHTML = doubled.map(post => `
+                <a class="blog-card" href="${post.url}" draggable="false" onclick="if(window.__wasDragging) event.preventDefault()">
+                    <div class="blog-thumb"><img src="${post.img}" alt="${post.title}" draggable="false"></div>
+                    <div class="blog-title">${post.title}</div>
+                </a>
+            `).join("");
+        }
+
+        // Reusable continuous left-scroll + mobile/desktop touch & drag swipe
+        function initContinuousSlider(el, speed = 0.75) {
             let isDragging = false;
-            let isPaused = false;
+            let isTouching = false;
+            let movedDistance = 0;
             let startX = 0;
             let startScrollLeft = 0;
+            let resumeTimeout = null;
 
-            slider.addEventListener("pointerdown", e => {
+            function pauseTemporarily(delayMs = 500) {
+                isTouching = true;
+                if (resumeTimeout) clearTimeout(resumeTimeout);
+                resumeTimeout = setTimeout(() => {
+                    if (!isDragging) isTouching = false;
+                }, delayMs);
+            }
+
+            el.addEventListener("pointerdown", e => {
                 if (e.target.closest("a")) return;
                 isDragging = true;
-                isPaused = true;
+                isTouching = true;
+                movedDistance = 0;
+                window.__wasDragging = false;
                 startX = e.pageX;
-                startScrollLeft = slider.scrollLeft;
+                startScrollLeft = el.scrollLeft;
+                if (resumeTimeout) clearTimeout(resumeTimeout);
             });
 
             window.addEventListener("pointerup", () => {
-                if (isDragging) {
-                    isDragging = false;
-                    setTimeout(() => { isPaused = false; }, 600);
-                }
-            });
-
-            slider.addEventListener("pointermove", e => {
                 if (!isDragging) return;
-                e.preventDefault();
-                const dx = e.pageX - startX;
-                slider.scrollLeft = startScrollLeft - dx * 1.25;
+                isDragging = false;
+                if (movedDistance > 6) {
+                    window.__wasDragging = true;
+                    setTimeout(() => { window.__wasDragging = false; }, 60);
+                }
+                pauseTemporarily(550);
             });
 
-            slider.addEventListener("mouseenter", () => { isPaused = true; });
-            slider.addEventListener("mouseleave", () => { if (!isDragging) isPaused = false; });
-
-            function stepScroll() {
-                if (!isPaused) {
-                    slider.scrollLeft += 0.85;
-                    const halfWidth = slider.scrollWidth / 2;
-                    if (halfWidth > 0 && slider.scrollLeft >= halfWidth) {
-                        slider.scrollLeft -= halfWidth;
-                    }
+            el.addEventListener("pointermove", e => {
+                if (!isDragging) return;
+                const dx = e.pageX - startX;
+                movedDistance = Math.max(movedDistance, Math.abs(dx));
+                if (movedDistance > 4) {
+                    e.preventDefault();
                 }
-                requestAnimationFrame(stepScroll);
+                el.scrollLeft = startScrollLeft - dx * 1.25;
+                normalizeLoop();
+            });
+
+            // Native touch listeners for extra smoothness on mobile devices
+            el.addEventListener("touchstart", () => {
+                pauseTemporarily(900);
+            }, { passive: true });
+
+            el.addEventListener("touchmove", () => {
+                pauseTemporarily(900);
+                normalizeLoop();
+            }, { passive: true });
+
+            el.addEventListener("touchend", () => {
+                pauseTemporarily(550);
+            }, { passive: true });
+
+            function normalizeLoop() {
+                const halfWidth = el.scrollWidth / 2;
+                if (halfWidth <= 0) return;
+                if (el.scrollLeft >= halfWidth) {
+                    el.scrollLeft -= halfWidth;
+                } else if (el.scrollLeft <= 0) {
+                    el.scrollLeft += halfWidth;
+                }
             }
-            requestAnimationFrame(stepScroll);
+
+            function tick() {
+                if (!isTouching && !isDragging) {
+                    el.scrollLeft += speed;
+                    normalizeLoop();
+                }
+                requestAnimationFrame(tick);
+            }
+
+            requestAnimationFrame(tick);
         }
 
         // Occasion dedicated view
@@ -895,23 +971,6 @@
             progressRaf = requestAnimationFrame(animateProgress);
         }
 
-        // Drag-to-scroll helper for Blog slider
-        function enableDragScroll(el) {
-            let isDown = false, startX = 0, scrollLeft = 0;
-            el.addEventListener("mousedown", e => {
-                isDown = true;
-                startX = e.pageX - el.offsetLeft;
-                scrollLeft = el.scrollLeft;
-            });
-            window.addEventListener("mouseup", () => { isDown = false; });
-            el.addEventListener("mousemove", e => {
-                if (!isDown) return;
-                e.preventDefault();
-                const x = e.pageX - el.offsetLeft;
-                el.scrollLeft = scrollLeft - (x - startX) * 1.4;
-            });
-        }
-
         // Reviews slider
         let revIdx = 0;
         function drawReviews() {
@@ -926,22 +985,6 @@
                 d.className = `dot-btn ${i === revIdx ? "active" : ""}`;
                 d.onclick = () => { revIdx = i; drawReviews(); };
                 dots.appendChild(d);
-            });
-        }
-
-        // Blog slider
-        function drawBlog() {
-            const slider = document.getElementById("blog-slider");
-            slider.innerHTML = "";
-            blogPosts.forEach(post => {
-                const a = document.createElement("a");
-                a.className = "blog-card";
-                a.href = post.url;
-                a.innerHTML = `
-                    <div class="blog-thumb"><img src="${post.img}" alt="${post.title}" draggable="false"></div>
-                    <div class="blog-title">${post.title}</div>
-                `;
-                slider.appendChild(a);
             });
         }
 
@@ -986,13 +1029,17 @@
             document.getElementById("drawer-nav").classList.toggle("open");
         }
 
+        renderOccasions();
         renderSliderCards();
-        initContinuousCatalogScroll();
-        initHowSlider();
-        drawReviews();
         drawBlog();
+        drawReviews();
+        initHowSlider();
+
+        initContinuousSlider(document.getElementById("occasion-row"), 0.65);
+        initContinuousSlider(document.getElementById("cards-slider"), 0.85);
+        initContinuousSlider(document.getElementById("blog-slider"), 0.7);
+
         initSequentialFaqScroll();
-        enableDragScroll(document.getElementById("blog-slider"));
     </script>
 </body>
 </html>
