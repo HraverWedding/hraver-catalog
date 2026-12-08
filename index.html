@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Վեբ Հրավիրատոմսեր | Ձեր Կարևոր Առիթների Համար</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@300;400;600&family=Noto+Sans+Armenian:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #fdfbf9;
+            --bg-soft: #f6efed;
+            --accent: #d49a9a;
+            --accent-dark: #b87b7b;
+            --text-dark: #332d2d;
+            --text-muted: #7a6f6f;
+            --border-light: #eadede;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans Armenian', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        h1, h2, h3, .serif { font-family: 'Noto Serif Armenian', serif; font-weight: 400; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header */
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(253, 251, 249, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 15px 0;
+        }
+        .nav-wrap { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Noto Serif Armenian', serif; font-size: 24px; color: var(--accent-dark); text-decoration: none; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 14px; transition: 0.2s; }
+        .nav-links a:hover { color: var(--accent-dark); }
+        .btn-phone {
+            background: var(--accent); color: var(--white) !important;
+            padding: 8px 16px; border-radius: 20px; font-size: 13px !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center; padding: 70px 20px 60px;
+            background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-main) 100%);
+        }
+        .hero h1 { font-size: 32px; max-width: 650px; margin: 0 auto 16px; line-height: 1.35; letter-spacing: 0.5px; }
+        .hero p { color: var(--text-muted); max-width: 520px; margin: 0 auto 28px; font-size: 15px; }
+        .btn-primary {
+            display: inline-block; background: var(--accent); color: var(--white);
+            padding: 14px 32px; border-radius: 30px; text-decoration: none;
+            font-size: 15px; font-weight: 500; transition: 0.25s; border: none; cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+        /* Section Titles */
+        .section-title { text-align: center; font-size: 26px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .section-sub { text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 35px; }
+
+        /* How it works (4 steps) */
+        .steps-sec { padding: 50px 0; }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .step-card {
+            background: var(--bg-soft); border: 1px solid var(--border-light);
+            border-radius: 16px; padding: 26px 20px; text-align: center;
+        }
+        .step-icon { font-size: 28px; margin-bottom: 12px; }
+        .step-card h4 { font-size: 15px; margin-bottom: 6px; font-weight: 600; }
+        .step-card p { font-size: 13px; color: var(--text-muted); }
+
+        /* Catalog Section */
+        .catalog-sec { padding: 50px 0; }
+        .cat-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+        .cat-btn {
+            padding: 9px 20px; border-radius: 25px; border: 1px solid var(--border-light);
+            background: var(--white); color: var(--text-dark); cursor: pointer; font-size: 14px; transition: 0.2s;
+        }
+        .cat-btn.active, .cat-btn:hover { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+        .item-card {
+            background: var(--white); border: 1px solid var(--border-light);
+            border-radius: 18px; overflow: hidden; transition: 0.25s;
+            display: flex; flex-direction: column;
+        }
+        .item-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(184, 123, 123, 0.12); }
+        
+        /* Phone frame mockup inside card */
+        .mockup-wrap {
+            background: var(--bg-soft); padding: 22px 22px 0;
+            display: flex; justify-content: center; position: relative;
+        }
+        .badge-sale {
+            position: absolute; top: 12px; right: 12px;
+            background: #d9534f; color: #fff; font-size: 11px;
+            padding: 4px 10px; border-radius: 12px; font-weight: 600;
+        }
+        .phone-frame {
+            width: 190px; height: 270px; background: #fff;
+            border: 5px solid #2b2626; border-bottom: none;
+            border-radius: 24px 24px 0 0; overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+        .phone-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .item-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .item-meta { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+        .item-title { font-size: 17px; font-weight: 600; color: var(--text-dark); }
+        .item-code { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        .item-price { text-align: right; }
+        .price-old { font-size: 12px; color: #aaa; text-decoration: line-through; display: block; }
+        .price-now { font-size: 17px; font-weight: 600; color: var(--text-dark); }
+
+        .item-actions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; }
+        .btn-demo {
+            text-align: center; padding: 10px; border-radius: 10px;
+            border: 1px solid var(--border-light); background: var(--bg-main);
+            color: var(--text-dark); text-decoration: none; font-size: 13px; font-weight: 500; transition: 0.2s;
+        }
+        .btn-demo:hover { border-color: var(--accent-dark); color: var(--accent-dark); }
+        .btn-order {
+            text-align: center; padding: 10px; border-radius: 10px;
+            background: var(--accent); color: var(--white);
+            text-decoration: none; font-size: 13px; font-weight: 500; transition: 0.2s;
+        }
+        .btn-order:hover { background: var(--accent-dark); }
+
+        /* FAQ Section */
+        .faq-sec { padding: 50px 0 80px; max-width: 750px; margin: 0 auto; }
+        .faq-item {
+            background: var(--bg-soft); border: 1px solid var(--border-light);
+            border-radius: 12px; margin-bottom: 12px; overflow: hidden;
+        }
+        .faq-q {
+            width: 100%; text-align: left; background: none; border: none;
+            padding: 18px 20px; font-size: 15px; color: var(--text-dark);
+            display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; font-family: inherit; font-weight: 500;
+        }
+        .faq-q span { font-size: 20px; color: var(--accent-dark); transition: 0.2s; }
+        .faq-a {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+            padding: 0 20px; font-size: 14px; color: var(--text-muted);
+        }
+        .faq-item.open .faq-a { max-height: 200px; padding-bottom: 18px; }
+        .faq-item.open .faq-q span { transform: rotate(45deg); }
+
+        /* Floating Contact Widget */
+        .float-wrap { position: fixed; bottom: 22px; right: 22px; z-index: 200; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        .float-menu { display: none; flex-direction: column; gap: 10px; }
+        .float-menu.show { display: flex; }
+        .float-link {
+            width: 46px; height: 46px; border-radius: 50%; background: var(--white);
+            border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 13px; font-weight: 600; color: var(--text-dark);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .float-main {
+            width: 54px; height: 54px; border-radius: 50%; background: var(--accent);
+            color: var(--white); border: none; font-size: 22px; cursor: pointer;
+            box-shadow: 0 6px 16px rgba(184, 123, 123, 0.35);
+        }
+
+        footer { text-align: center; padding: 25px; border-top: 1px solid var(--border-light); font-size: 13px; color: var(--text-muted); }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 25px; }
+            .nav-links a:not(.btn-phone) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrap">
+            <a href="#" class="logo">ՔՈ ԲՐԵՆԴԻ ԱՆՈՒՆԸ</a>
+            <nav class="nav-links">
+                <a href="#catalog">Տեսականի</a>
+                <a href="#steps">Ինչպե՞ս պատվիրել</a>
+                <a href="#faq">Հարցեր</a>
+                <a href="tel:+37400000000" class="btn-phone">+374 00 00 00 00</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՁԵՐ ԿԱՐԵՎՈՐ ԱՌԻԹՆԵՐԻ ՀԱՄԱՐ</h1>
+            <p>Ժամանակակից էլեկտրոնային հրավիրատոմսեր՝ նկարներով, քարտեզով, հետհաշվարկով և հյուրերի պատասխանների (RSVP) ավտոմատ համակարգով։</p>
+            <a href="#catalog" class="btn-primary">Դիտել հրավիրատոմսերը →</a>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="steps-sec" id="steps">
+        <div class="container">
+            <h2 class="section-title">Ինչպե՞ս պատվիրել</h2>
+            <p class="section-sub">Ամեն ինչ պատրաստ է լինում ընդամենը 1-2 օրում</p>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">💌</div>
+                    <h4>1. Ընտրեք դիզայնը</h4>
+                    <p>Դիտեք կատալոգում առկա տարբերակները և ընտրեք Ձեզ դուր եկածը</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">📱</div>
+                    <h4>2. Կապվեք մեզ հետ</h4>
+                    <p>Սեղմեք «Պատվիրել» և ուղարկեք Ձեր տվյալներն ու նկարները</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">⏳</div>
+                    <h4>3. Պատրաստում (1-2 օր)</h4>
+                    <p>Մենք հարմարեցնում ենք կայքն ու հյուրերի կառավարման վահանակը</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🥂</div>
+                    <h4>4. Կիսվեք հյուրերի հետ</h4>
+                    <p>Ուղարկեք հղումը WhatsApp-ով կամ Telegram-ով և հետևեք պատասխաններին</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="catalog-sec" id="catalog">
+        <div class="container">
+            <h2 class="section-title">Վեբ հրավիրատոմսերի օրինակներ</h2>
+            <p class="section-sub">Սեղմեք «Դիտել»՝ կայքն ամբողջությամբ փորձարկելու համար</p>
+
+            <div class="cat-filters">
+                <button class="cat-btn active" onclick="filterCatalog('all', this)">Բոլորը</button>
+                <button class="cat-btn" onclick="filterCatalog('wedding', this)">Հարսանիք</button>
+                <button class="cat-btn" onclick="filterCatalog('birthday', this)">Ծնունդ</button>
+                <button class="cat-btn" onclick="filterCatalog('christening', this)">Մկրտություն</button>
+            </div>
+
+            <div class="catalog-grid" id="catalog-grid">
+                <!-- Քարտերը կավելանան JavaScript-ի միջոցով -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-sec container" id="faq">
+        <h2 class="section-title">Հաճախ տրվող հարցեր</h2>
+        <p class="section-sub">Պատասխաններ ամենատարածված հարցերին</p>
+
+        <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">Որքա՞ն ժամանակում են պատրաստ լինում վեբ հրավիրատոմսերը <span>+</span></button>
+            <div class="faq-a">Ձեր տվյալներն ու լուսանկարները ստանալուց հետո հրավիրատոմսը պատրաստ է լինում 1-2 աշխատանքային օրվա ընթացքում։</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">Ինչպե՞ս ենք տեսնելու, թե ովքեր են գալու միջոցառմանը <span>+</span></button>
+            <div class="faq-a">Յուրաքանչյուր հրավիրատոմսի հետ դուք ստանում եք հատուկ ադմինիստրատորական էջ (Dashboard), որտեղ իրական ժամանակում երևում են հյուրերի պատասխանները, քանակը և հնարավոր է ներբեռնել Excel ցուցակը։</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">Ի՞նչ լեզուներով կարող եք պատրաստել հրավիրատոմսը <span>+</span></button>
+            <div class="faq-a">Հրավիրատոմսը կարող է լինել հայերեն, ռուսերեն, անգլերեն կամ միաժամանակ մի քանի լեզուներով (լեզվի փոխարկիչով)։</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">Կաշխատի՞ վեբ հրավիրատոմսը Հայաստանից դուրս <span>+</span></button>
+            <div class="faq-a">Այո՛, վեբ հրավիրատոմսը հասանելի է աշխարհի ցանկացած կետից՝ մեկ հղումով։</div>
+        </div>
+    </section>
+
+    <!-- Floating Contact -->
+    <div class="float-wrap">
+        <div class="float-menu" id="float-menu">
+            <a href="https://wa.me/37400000000" target="_blank" class="float-link" title="WhatsApp">WA</a>
+            <a href="https://t.me/ՔՈ_TELEGRAM_USERNAME" target="_blank" class="float-link" title="Telegram">TG</a>
+            <a href="https://instagram.com/ՔՈ_INSTAGRAM" target="_blank" class="float-link" title="Instagram">IG</a>
+        </div>
+        <button class="float-main" onclick="document.getElementById('float-menu').classList.toggle('show')">💬</button>
+    </div>
+
+    <footer>
+        © 2026 Բոլոր իրավունքները պաշտպանված են
+    </footer>
+
+    <script>
+        // ==========================================
+        // ԱՅՍՏԵՂ ԱՎԵԼԱՑՐՈՒ ՔՈ ՊԱՏՐԱՍՏԱԾ ՀՐԱՎԻՐԱՏՈՄՍԵՐԸ
+        // ==========================================
+        const WHATSAPP_NUMBER = "37400000000"; // Փոխիր քո համարով (առանց + նշանի)
+
+        const invitations = [
+            {
+                id: "W-101",
+                title: "Դասական Սեր",
+                category: "wedding",
+                price: "15 000 ֏",
+                oldPrice: "20 000 ֏",
+                saleBadge: "-25%",
+                image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80", // Փոխիր քո հրավիրատոմսի սքրինշոթով
+                demoUrl: "https://hraverwedding.github.io/Hraver.am/" // Փոխիր քո կայքի հղումով
+            },
+            {
+                id: "W-102",
+                title: "Նուրբ Ռոմանտիկա",
+                category: "wedding",
+                price: "18 000 ֏",
+                oldPrice: "",
+                saleBadge: "",
+                image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&q=80",
+                demoUrl: "https://hraverwedding.github.io/Hraver.am/"
+            },
+            {
+                id: "B-201",
+                title: "Առաջին Տարեդարձ",
+                category: "birthday",
+                price: "12 000 ֏",
+                oldPrice: "",
+                saleBadge: "",
+                image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500&q=80",
+                demoUrl: "#"
+            },
+            {
+                id: "C-301",
+                title: "Սուրբ Մկրտություն",
+                category: "christening",
+                price: "12 000 ֏",
+                oldPrice: "",
+                saleBadge: "",
+                image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=80",
+                demoUrl: "#"
+            }
+        ];
+
+        function renderCatalog(filter = 'all') {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? invitations 
+                : invitations.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const orderText = encodeURIComponent(`Բարև Ձեզ, ցանկանում եմ պատվիրել «${item.title}» (${item.id}) վեբ հրավիրատոմսը։`);
+                const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${orderText}`;
+
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <div class="mockup-wrap">
+                        ${item.saleBadge ? `<span class="badge-sale">${item.saleBadge}</span>` : ''}
+                        <div class="phone-frame">
+                            <img src="${item.image}" alt="${item.title}">
+                        </div>
+                    </div>
+                    <div class="item-body">
+                        <div class="item-meta">
+                            <div>
+                                <div class="item-title">${item.title}</div>
+                                <div class="item-code">Կոդ՝ ${item.id}</div>
+                            </div>
+                            <div class="item-price">
+                                ${item.oldPrice ? `<span class="price-old">${item.oldPrice}</span>` : ''}
+                                <span class="price-now">${item.price}</span>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <a href="${item.demoUrl}" target="_blank" class="btn-demo">👁 Դիտել</a>
+                            <a href="${waLink}" target="_blank" class="btn-order">Պատվիրել</a>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCatalog(category, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCatalog(category);
+        }
+
+        function toggleFaq(btn) {
+            btn.parentElement.classList.toggle('open');
+        }
+
+        renderCatalog();
+    </script>
+</body>
+</html>
