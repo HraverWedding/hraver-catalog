@@ -96,78 +96,34 @@
         .benefit-list li::before { content: "✓"; color: var(--rose-text); font-weight: 700; font-size: 16px; }
         .center-cta { text-align: center; }
 
-        /* Occasions Continuous Slider */
-        .occasions-sec { padding: 45px 0 20px; }
-        .sec-heading { text-align: center; font-size: 23px; margin-bottom: 24px; }
-        .occasion-row {
-            display: flex; gap: 14px; overflow-x: auto;
-            padding-bottom: 8px; scrollbar-width: none;
-            cursor: grab; user-select: none; touch-action: pan-y;
-            -webkit-overflow-scrolling: touch;
+        /* Marquee Sliders for Occasions, Catalog, Blog */
+        .occasions-sec, .catalog-sec, .blog-sec { padding: 42px 0 20px; }
+        .sec-heading, .dynamic-banner-title { text-align: center; font-size: 22px; margin-bottom: 22px; }
+
+        .marquee-viewport {
+            overflow-x: auto; overflow-y: hidden;
+            scrollbar-width: none; -webkit-overflow-scrolling: touch;
+            touch-action: pan-y; cursor: grab; user-select: none;
+            padding-bottom: 8px;
         }
-        .occasion-row::-webkit-scrollbar { display: none; }
-        .occasion-row:active { cursor: grabbing; }
+        .marquee-viewport::-webkit-scrollbar { display: none; }
+        .marquee-viewport:active { cursor: grabbing; }
+
+        .marquee-track {
+            display: flex; gap: 16px; width: max-content;
+        }
+
         .occasion-tile {
             position: relative; flex: 0 0 185px; height: 225px; border-radius: 12px;
             overflow: hidden; cursor: pointer; border: 1px solid var(--border-soft);
         }
-        .occasion-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.3s; pointer-events: none; }
-        .occasion-tile:hover img { transform: scale(1.04); }
+        .occasion-tile img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
         .occasion-label {
             position: absolute; bottom: 12px; left: 12px;
             background: rgba(255,255,255,0.92); color: var(--text-main);
             padding: 4px 12px; border-radius: 14px; font-size: 13px; font-weight: 500;
         }
 
-        /* How to Order Swipeable + Auto Slider with Loading Dots */
-        .how-sec { padding: 45px 0 20px; }
-        .how-slider-viewport {
-            overflow: hidden; max-width: 760px; margin: 0 auto 16px;
-            border-radius: 12px; touch-action: pan-y; cursor: grab; user-select: none;
-        }
-        .how-slider-viewport:active { cursor: grabbing; }
-        .how-track {
-            display: flex; transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .how-slide {
-            min-width: 100%; background: var(--bg-rose); border: 1px solid var(--border-soft);
-            border-radius: 12px; padding: 36px 22px; text-align: center;
-        }
-        .how-icon { font-size: 34px; color: var(--rose-text); margin-bottom: 12px; }
-        .how-text { font-size: 15px; color: var(--text-main); }
-
-        .dots-row { display: flex; justify-content: center; align-items: center; gap: 8px; }
-        .dot-btn {
-            width: 7px; height: 7px; border-radius: 50%; border: none;
-            background: #e5d4d4; cursor: pointer; padding: 0;
-            position: relative; overflow: hidden; transition: width 0.25s ease, border-radius 0.25s ease, background 0.25s ease;
-        }
-        .dot-btn.active {
-            width: 34px; height: 7px; border-radius: 999px;
-            background: #ead7d7;
-        }
-        .dot-fill {
-            display: none; position: absolute; top: 0; left: 0; bottom: 0;
-            width: 0%; background: var(--rose-btn); border-radius: 999px;
-        }
-        .dot-btn.active .dot-fill {
-            display: block;
-        }
-
-        /* Catalog Continuous Left-Scrolling Slider */
-        .catalog-sec { padding: 45px 0 25px; }
-        .dynamic-banner-title {
-            text-align: center; font-size: 21px; margin-bottom: 22px;
-        }
-
-        .cards-slider {
-            display: flex; gap: 18px; overflow-x: auto;
-            padding: 4px 2px 14px; scrollbar-width: none;
-            cursor: grab; user-select: none; touch-action: pan-y;
-            -webkit-overflow-scrolling: touch;
-        }
-        .cards-slider::-webkit-scrollbar { display: none; }
-        .cards-slider:active { cursor: grabbing; }
         .inv-card {
             flex: 0 0 275px;
             background: #fff; border: 1px solid var(--border-soft); border-radius: 14px;
@@ -211,8 +167,56 @@
         }
         .btn-buy:hover { background: var(--rose-btn-hover); }
 
+        .blog-card {
+            flex: 0 0 210px;
+            text-decoration: none; color: var(--text-main); display: flex; flex-direction: column;
+        }
+        .blog-thumb {
+            width: 100%; height: 240px; border-radius: 10px; overflow: hidden;
+            border: 1px solid var(--border-soft); margin-bottom: 10px; background: var(--bg-rose);
+        }
+        .blog-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+        .blog-title { font-size: 13px; line-height: 1.45; color: var(--text-main); }
+
+        /* How to Order Swipeable + Auto Slider with Loading Dots */
+        .how-sec { padding: 42px 0 20px; }
+        .how-slider-viewport {
+            overflow: hidden; max-width: 760px; margin: 0 auto 16px;
+            border-radius: 12px; touch-action: pan-y; cursor: grab; user-select: none;
+            background: var(--bg-rose); border: 1px solid var(--border-soft);
+        }
+        .how-slider-viewport:active { cursor: grabbing; }
+        .how-track {
+            display: flex; width: 100%;
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .how-track.no-anim { transition: none !important; }
+        .how-slide {
+            flex: 0 0 100%; width: 100%;
+            padding: 36px 22px; text-align: center;
+        }
+        .how-icon { font-size: 34px; color: var(--rose-text); margin-bottom: 12px; }
+        .how-text { font-size: 15px; color: var(--text-main); }
+
+        .dots-row { display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .dot-btn {
+            width: 7px; height: 7px; border-radius: 50%; border: none;
+            background: #e5d4d4; cursor: pointer; padding: 0;
+            position: relative; overflow: hidden; transition: width 0.25s ease, border-radius 0.25s ease;
+        }
+        .dot-btn.active {
+            width: 34px; height: 7px; border-radius: 999px;
+            background: #ead7d7;
+        }
+        .dot-fill {
+            display: none; position: absolute; top: 0; left: 0; bottom: 0;
+            width: 0%; background: var(--rose-btn); border-radius: 999px;
+        }
+        .dot-btn.active .dot-fill { display: block; }
+
         /* Testimonials */
-        .reviews-sec { padding: 45px 0 25px; }
+        .reviews-sec { padding: 42px 0 20px; }
         .review-card {
             background: var(--bg-rose); border: 1px solid var(--border-soft);
             border-radius: 12px; padding: 28px 22px; text-align: center;
@@ -226,30 +230,8 @@
         }
         .reviewer-name { font-family: 'Noto Serif Armenian', serif; font-size: 14px; letter-spacing: 1px; }
 
-        /* Blog Continuous Slider */
-        .blog-sec { padding: 45px 0 25px; }
-        .blog-slider {
-            display: flex; gap: 16px; overflow-x: auto;
-            padding-bottom: 12px; scrollbar-width: none;
-            cursor: grab; user-select: none; touch-action: pan-y;
-            -webkit-overflow-scrolling: touch;
-        }
-        .blog-slider::-webkit-scrollbar { display: none; }
-        .blog-slider:active { cursor: grabbing; }
-        .blog-card {
-            flex: 0 0 220px;
-            text-decoration: none; color: var(--text-main); display: flex; flex-direction: column;
-        }
-        .blog-thumb {
-            width: 100%; height: 250px; border-radius: 10px; overflow: hidden;
-            border: 1px solid var(--border-soft); margin-bottom: 10px; background: var(--bg-rose);
-        }
-        .blog-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.3s; pointer-events: none; }
-        .blog-card:hover .blog-thumb img { transform: scale(1.04); }
-        .blog-title { font-size: 13px; line-height: 1.45; color: var(--text-main); }
-
         /* FAQ Sequential Auto-Open on Scroll */
-        .faq-sec { padding: 45px 0 70px; max-width: 820px; margin: 0 auto; }
+        .faq-sec { padding: 42px 0 70px; max-width: 820px; margin: 0 auto; }
         .faq-box {
             background: var(--bg-rose); border: 1px solid var(--border-soft);
             border-radius: 8px; margin-bottom: 10px; overflow: hidden;
@@ -420,11 +402,13 @@
         </div>
     </section>
 
-    <!-- 1. Հրավիրատոմսեր ըստ առիթի (Continuous Rotate + Swipe) -->
+    <!-- 1. Հրավիրատոմսեր ըստ առիթի -->
     <section class="occasions-sec" id="occasions">
         <div class="container">
             <h2 class="sec-heading">ՀՐԱՎԻՐԱՏՈՄՍԵՐ ԸՍՏ ԱՌԻԹԻ</h2>
-            <div class="occasion-row" id="occasion-row"></div>
+            <div class="marquee-viewport" id="occasion-viewport">
+                <div class="marquee-track" id="occasion-track"></div>
+            </div>
         </div>
     </section>
 
@@ -439,11 +423,13 @@
         </div>
     </section>
 
-    <!-- 2. Վեբ հրավիրատոմսերի օրինակներ (Continuous Rotate + Swipe) -->
+    <!-- 2. Վեբ հրավիրատոմսերի օրինակներ -->
     <section class="catalog-sec" id="catalog">
         <div class="container">
             <h2 class="dynamic-banner-title">ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐԻ ՕՐԻՆԱԿՆԵՐ</h2>
-            <div class="cards-slider" id="cards-slider"></div>
+            <div class="marquee-viewport" id="catalog-viewport">
+                <div class="marquee-track" id="catalog-track"></div>
+            </div>
         </div>
     </section>
 
@@ -461,11 +447,13 @@
         </div>
     </section>
 
-    <!-- 3. Բլոգ (Continuous Rotate + Swipe) -->
+    <!-- 3. Բլոգ -->
     <section class="blog-sec" id="blog">
         <div class="container">
             <h2 class="sec-heading">ԲԼՈԳ</h2>
-            <div class="blog-slider" id="blog-slider"></div>
+            <div class="marquee-viewport" id="blog-viewport">
+                <div class="marquee-track" id="blog-track"></div>
+            </div>
         </div>
     </section>
 
@@ -565,7 +553,7 @@
     </footer>
 
     <script>
-        const WA_PHONE = "37400000000"; // Փոխիր քո համարով (առանց +)
+        const WA_PHONE = "37400000000";
 
         const occasionItems = [
             {
@@ -736,9 +724,9 @@
         }
 
         function renderOccasions() {
-            const row = document.getElementById("occasion-row");
-            const doubled = [...occasionItems, ...occasionItems];
-            row.innerHTML = doubled.map(item => `
+            const track = document.getElementById("occasion-track");
+            const list = [...occasionItems, ...occasionItems, ...occasionItems];
+            track.innerHTML = list.map(item => `
                 <div class="occasion-tile" onclick="if(!window.__wasDragging) openOccasionPage('${item.cat}', '${item.title}')">
                     <img src="${item.img}" alt="${item.label}" draggable="false">
                     <span class="occasion-label">${item.label}</span>
@@ -746,16 +734,16 @@
             `).join("");
         }
 
-        function renderSliderCards() {
-            const slider = document.getElementById("cards-slider");
-            const doubled = [...invitations, ...invitations];
-            slider.innerHTML = doubled.map(item => `<div class="inv-card">${buildCardHTML(item)}</div>`).join("");
+        function renderCatalog() {
+            const track = document.getElementById("catalog-track");
+            const list = [...invitations, ...invitations, ...invitations];
+            track.innerHTML = list.map(item => `<div class="inv-card">${buildCardHTML(item)}</div>`).join("");
         }
 
         function drawBlog() {
-            const slider = document.getElementById("blog-slider");
-            const doubled = [...blogPosts, ...blogPosts];
-            slider.innerHTML = doubled.map(post => `
+            const track = document.getElementById("blog-track");
+            const list = [...blogPosts, ...blogPosts, ...blogPosts];
+            track.innerHTML = list.map(post => `
                 <a class="blog-card" href="${post.url}" draggable="false" onclick="if(window.__wasDragging) event.preventDefault()">
                     <div class="blog-thumb"><img src="${post.img}" alt="${post.title}" draggable="false"></div>
                     <div class="blog-title">${post.title}</div>
@@ -763,88 +751,95 @@
             `).join("");
         }
 
-        // Reusable continuous left-scroll + mobile/desktop touch & drag swipe
-        function initContinuousSlider(el, speed = 0.75) {
-            let isDragging = false;
-            let isTouching = false;
-            let movedDistance = 0;
+        // Continuous left movement + touch/mouse swipe on iOS & Android
+        function initContinuousMarquee(viewport, track, pxPerSecond = 34) {
+            let offset = 0;
+            let paused = false;
+            let resumeTimer = null;
+            let isPointerDown = false;
             let startX = 0;
-            let startScrollLeft = 0;
-            let resumeTimeout = null;
+            let dragStartOffset = 0;
+            let moved = 0;
+            let lastTime = performance.now();
 
-            function pauseTemporarily(delayMs = 500) {
-                isTouching = true;
-                if (resumeTimeout) clearTimeout(resumeTimeout);
-                resumeTimeout = setTimeout(() => {
-                    if (!isDragging) isTouching = false;
-                }, delayMs);
+            function getCycleWidth() {
+                return track.scrollWidth / 3;
             }
 
-            el.addEventListener("pointerdown", e => {
+            function normalizeOffset() {
+                const cycle = getCycleWidth();
+                if (cycle <= 0) return;
+                while (offset >= cycle * 2) offset -= cycle;
+                while (offset < cycle * 0.5) offset += cycle;
+            }
+
+            function applyTransform() {
+                track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+            }
+
+            function pauseFor(ms = 1200) {
+                paused = true;
+                if (resumeTimer) clearTimeout(resumeTimer);
+                resumeTimer = setTimeout(() => {
+                    if (!isPointerDown) paused = false;
+                }, ms);
+            }
+
+            // Initialize in middle copy so both left and right swipes have plenty of items
+            requestAnimationFrame(() => {
+                const cycle = getCycleWidth();
+                if (cycle > 0) {
+                    offset = cycle;
+                    applyTransform();
+                }
+            });
+
+            viewport.addEventListener("pointerdown", e => {
                 if (e.target.closest("a")) return;
-                isDragging = true;
-                isTouching = true;
-                movedDistance = 0;
+                isPointerDown = true;
+                paused = true;
+                moved = 0;
                 window.__wasDragging = false;
-                startX = e.pageX;
-                startScrollLeft = el.scrollLeft;
-                if (resumeTimeout) clearTimeout(resumeTimeout);
+                startX = e.clientX;
+                dragStartOffset = offset;
+                if (resumeTimer) clearTimeout(resumeTimer);
+            });
+
+            window.addEventListener("pointermove", e => {
+                if (!isPointerDown) return;
+                const dx = e.clientX - startX;
+                moved = Math.max(moved, Math.abs(dx));
+                offset = dragStartOffset - dx;
+                normalizeOffset();
+                applyTransform();
             });
 
             window.addEventListener("pointerup", () => {
-                if (!isDragging) return;
-                isDragging = false;
-                if (movedDistance > 6) {
+                if (!isPointerDown) return;
+                isPointerDown = false;
+                if (moved > 6) {
                     window.__wasDragging = true;
-                    setTimeout(() => { window.__wasDragging = false; }, 60);
+                    setTimeout(() => { window.__wasDragging = false; }, 80);
                 }
-                pauseTemporarily(550);
+                pauseFor(900);
             });
 
-            el.addEventListener("pointermove", e => {
-                if (!isDragging) return;
-                const dx = e.pageX - startX;
-                movedDistance = Math.max(movedDistance, Math.abs(dx));
-                if (movedDistance > 4) {
-                    e.preventDefault();
+            viewport.addEventListener("touchstart", () => {
+                pauseFor(1200);
+            }, { passive: true });
+
+            function frame(now) {
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+                if (!paused && !isPointerDown) {
+                    offset += pxPerSecond * dt;
+                    normalizeOffset();
+                    applyTransform();
                 }
-                el.scrollLeft = startScrollLeft - dx * 1.25;
-                normalizeLoop();
-            });
-
-            // Native touch listeners for extra smoothness on mobile devices
-            el.addEventListener("touchstart", () => {
-                pauseTemporarily(900);
-            }, { passive: true });
-
-            el.addEventListener("touchmove", () => {
-                pauseTemporarily(900);
-                normalizeLoop();
-            }, { passive: true });
-
-            el.addEventListener("touchend", () => {
-                pauseTemporarily(550);
-            }, { passive: true });
-
-            function normalizeLoop() {
-                const halfWidth = el.scrollWidth / 2;
-                if (halfWidth <= 0) return;
-                if (el.scrollLeft >= halfWidth) {
-                    el.scrollLeft -= halfWidth;
-                } else if (el.scrollLeft <= 0) {
-                    el.scrollLeft += halfWidth;
-                }
+                requestAnimationFrame(frame);
             }
 
-            function tick() {
-                if (!isTouching && !isDragging) {
-                    el.scrollLeft += speed;
-                    normalizeLoop();
-                }
-                requestAnimationFrame(tick);
-            }
-
-            requestAnimationFrame(tick);
+            requestAnimationFrame(frame);
         }
 
         // Occasion dedicated view
@@ -884,7 +879,7 @@
             document.body.style.overflow = "";
         }
 
-        // Swipeable + Auto Slider with Loading Progress Dots
+        // Swipeable + Auto Slider with Loading Progress Dots (no left gap while dragging)
         let stepIdx = 0;
         const STEP_DURATION = 3600;
         let progressRaf = null;
@@ -910,9 +905,7 @@
 
             const dotBtns = Array.from(dots.querySelectorAll(".dot-btn"));
             dotBtns.forEach((btn, i) => {
-                btn.addEventListener("click", () => {
-                    goToStep(i);
-                });
+                btn.addEventListener("click", () => goToStep(i));
             });
 
             function setActiveDotClasses() {
@@ -921,6 +914,14 @@
                     const fill = btn.querySelector(".dot-fill");
                     if (fill) fill.style.width = "0%";
                 });
+            }
+
+            function goToStep(index) {
+                stepIdx = (index + steps.length) % steps.length;
+                track.classList.remove("no-anim");
+                track.style.transform = `translate3d(${-stepIdx * 100}%, 0, 0)`;
+                setActiveDotClasses();
+                slideStartTime = performance.now();
             }
 
             function animateProgress(now) {
@@ -933,36 +934,47 @@
 
                 if (elapsed >= STEP_DURATION) {
                     stepIdx = (stepIdx + 1) % steps.length;
-                    track.style.transform = `translateX(-${stepIdx * 100}%)`;
+                    track.classList.remove("no-anim");
+                    track.style.transform = `translate3d(${-stepIdx * 100}%, 0, 0)`;
                     setActiveDotClasses();
                     slideStartTime = now;
                 }
                 progressRaf = requestAnimationFrame(animateProgress);
             }
 
-            function goToStep(index) {
-                stepIdx = (index + steps.length) % steps.length;
-                track.style.transform = `translateX(-${stepIdx * 100}%)`;
-                setActiveDotClasses();
-                slideStartTime = performance.now();
-            }
-
             let startX = 0;
+            let currentDx = 0;
             let dragging = false;
 
             viewport.addEventListener("pointerdown", e => {
                 startX = e.clientX;
+                currentDx = 0;
                 dragging = true;
+                track.classList.add("no-anim");
                 if (progressRaf) cancelAnimationFrame(progressRaf);
             });
 
-            window.addEventListener("pointerup", e => {
+            window.addEventListener("pointermove", e => {
+                if (!dragging) return;
+                currentDx = e.clientX - startX;
+                const width = viewport.clientWidth || 1;
+                const basePct = -stepIdx * 100;
+                const dragPct = (currentDx / width) * 100;
+                track.style.transform = `translate3d(${basePct + dragPct}%, 0, 0)`;
+            });
+
+            window.addEventListener("pointerup", () => {
                 if (!dragging) return;
                 dragging = false;
-                const diff = e.clientX - startX;
-                if (diff < -40) goToStep(stepIdx + 1);
-                else if (diff > 40) goToStep(stepIdx - 1);
-                else slideStartTime = performance.now();
+                track.classList.remove("no-anim");
+                if (currentDx < -45) {
+                    goToStep(stepIdx + 1);
+                } else if (currentDx > 45) {
+                    goToStep(stepIdx - 1);
+                } else {
+                    track.style.transform = `translate3d(${-stepIdx * 100}%, 0, 0)`;
+                    slideStartTime = performance.now();
+                }
                 progressRaf = requestAnimationFrame(animateProgress);
             });
 
@@ -1030,14 +1042,14 @@
         }
 
         renderOccasions();
-        renderSliderCards();
+        renderCatalog();
         drawBlog();
         drawReviews();
         initHowSlider();
 
-        initContinuousSlider(document.getElementById("occasion-row"), 0.65);
-        initContinuousSlider(document.getElementById("cards-slider"), 0.85);
-        initContinuousSlider(document.getElementById("blog-slider"), 0.7);
+        initContinuousMarquee(document.getElementById("occasion-viewport"), document.getElementById("occasion-track"), 32);
+        initContinuousMarquee(document.getElementById("catalog-viewport"), document.getElementById("catalog-track"), 42);
+        initContinuousMarquee(document.getElementById("blog-viewport"), document.getElementById("blog-track"), 35);
 
         initSequentialFaqScroll();
     </script>
