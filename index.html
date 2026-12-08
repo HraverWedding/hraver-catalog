@@ -25,6 +25,7 @@
             background: var(--bg-page);
             color: var(--text-main);
             line-height: 1.6;
+            overflow-x: hidden;
         }
         h1, h2, h3, .serif-title {
             font-family: 'Noto Serif Armenian', serif;
@@ -34,7 +35,7 @@
         }
         .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
 
-        /* Top Header */
+        /* Header */
         header {
             position: sticky; top: 0; z-index: 100;
             background: rgba(251, 248, 246, 0.95);
@@ -67,9 +68,9 @@
 
         /* Hero Banner */
         .hero {
-            position: relative; min-height: 440px;
+            position: relative; min-height: 430px;
             display: flex; align-items: center;
-            background: linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.55) 60%, rgba(255,255,255,0.2) 100%),
+            background: linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.6) 65%, rgba(255,255,255,0.25) 100%),
                         url("https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80") center/cover no-repeat;
             padding: 50px 18px;
         }
@@ -82,7 +83,7 @@
         }
         .btn-rose:hover { background: var(--rose-btn-hover); }
 
-        /* Web Invitations Info Block (without paper invitations) */
+        /* Web Invitations Info Block */
         .web-info-sec { padding: 45px 0 25px; }
         .lead-copy { font-size: 15px; color: var(--text-main); margin-bottom: 24px; max-width: 780px; }
         .benefit-box {
@@ -95,47 +96,58 @@
         .benefit-list li::before { content: "✓"; color: var(--rose-text); font-weight: 700; font-size: 16px; }
         .center-cta { text-align: center; }
 
-        /* Occasions Strip ("Հրավիրատոմսեր ըստ առիթի") */
+        /* Occasions Strip */
         .occasions-sec { padding: 45px 0 20px; }
         .sec-heading { text-align: center; font-size: 23px; margin-bottom: 24px; }
         .occasion-row {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px;
+            display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+            padding-bottom: 8px; scrollbar-width: none;
         }
+        .occasion-row::-webkit-scrollbar { display: none; }
         .occasion-tile {
-            position: relative; height: 220px; border-radius: 12px; overflow: hidden;
-            cursor: pointer; border: 1px solid var(--border-soft);
+            position: relative; flex: 0 0 185px; height: 225px; border-radius: 12px;
+            overflow: hidden; cursor: pointer; border: 1px solid var(--border-soft);
+            scroll-snap-align: start;
         }
         .occasion-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.3s; }
         .occasion-tile:hover img { transform: scale(1.04); }
         .occasion-label {
             position: absolute; bottom: 12px; left: 12px;
-            background: rgba(255,255,255,0.9); color: var(--text-main);
+            background: rgba(255,255,255,0.92); color: var(--text-main);
             padding: 4px 12px; border-radius: 14px; font-size: 13px; font-weight: 500;
         }
 
-        /* How to Order ("Ինչպես պատվիրել հրավիրատոմս") */
+        /* How to Order Swipeable Slider */
         .how-sec { padding: 45px 0 20px; }
-        .how-card {
-            background: var(--bg-rose); border: 1px solid var(--border-soft);
-            border-radius: 12px; padding: 34px 20px; text-align: center; max-width: 760px; margin: 0 auto 14px;
+        .how-slider-viewport {
+            overflow: hidden; max-width: 760px; margin: 0 auto 14px;
+            border-radius: 12px; touch-action: pan-y; cursor: grab; user-select: none;
         }
-        .how-icon { font-size: 32px; color: var(--rose-text); margin-bottom: 12px; }
-        .how-text { font-size: 15px; color: var(--text-main); min-height: 28px; }
+        .how-slider-viewport:active { cursor: grabbing; }
+        .how-track {
+            display: flex; transition: transform 0.32s ease;
+        }
+        .how-slide {
+            min-width: 100%; background: var(--bg-rose); border: 1px solid var(--border-soft);
+            border-radius: 12px; padding: 36px 22px; text-align: center;
+        }
+        .how-icon { font-size: 34px; color: var(--rose-text); margin-bottom: 12px; }
+        .how-text { font-size: 15px; color: var(--text-main); }
         .dots-row { display: flex; justify-content: center; gap: 8px; }
         .dot-btn {
             width: 8px; height: 8px; border-radius: 50%; border: none;
-            background: #d8c7c7; cursor: pointer; padding: 0;
+            background: #d8c7c7; cursor: pointer; padding: 0; transition: 0.2s;
         }
         .dot-btn.active { background: var(--rose-btn); width: 20px; border-radius: 6px; }
 
-        /* Catalog ("Վեբ հրավիրատոմսեր օրինակներ") */
+        /* Catalog Horizontal Slider */
         .catalog-sec { padding: 45px 0 25px; }
         .dynamic-banner-title {
-            text-align: center; font-size: 21px; margin-bottom: 18px; min-height: 56px;
+            text-align: center; font-size: 21px; margin-bottom: 18px; min-height: 54px;
             display: flex; align-items: center; justify-content: center;
         }
         .filter-pills {
-            display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px;
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px;
         }
         .pill-btn {
             background: #fff; border: 1px solid var(--border-soft); color: var(--text-main);
@@ -145,10 +157,14 @@
             background: var(--rose-btn); color: #fff; border-color: var(--rose-btn);
         }
 
-        .cards-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 22px;
+        .cards-slider {
+            display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+            padding: 4px 2px 14px; scrollbar-width: thin; scrollbar-color: var(--rose-btn) transparent;
+            cursor: grab;
         }
+        .cards-slider:active { cursor: grabbing; }
         .inv-card {
+            flex: 0 0 275px; scroll-snap-align: start;
             background: #fff; border: 1px solid var(--border-soft); border-radius: 14px;
             overflow: hidden; display: flex; flex-direction: column;
         }
@@ -162,7 +178,7 @@
             padding: 3px 9px; border-radius: 6px;
         }
         .phone-shell {
-            width: 185px; height: 265px; background: #fff;
+            width: 185px; height: 260px; background: #fff;
             border: 5px solid #2a2525; border-bottom: none;
             border-radius: 24px 24px 0 0; overflow: hidden;
         }
@@ -190,7 +206,7 @@
         }
         .btn-buy:hover { background: var(--rose-btn-hover); }
 
-        /* Testimonials ("Հաճախորդների կարծիքներ") */
+        /* Testimonials */
         .reviews-sec { padding: 45px 0 25px; }
         .review-card {
             background: var(--bg-rose); border: 1px solid var(--border-soft);
@@ -205,7 +221,27 @@
         }
         .reviewer-name { font-family: 'Noto Serif Armenian', serif; font-size: 14px; letter-spacing: 1px; }
 
-        /* FAQ ("Հաճախ տրվող հարցեր") */
+        /* Blog Horizontal Slider */
+        .blog-sec { padding: 45px 0 25px; }
+        .blog-slider {
+            display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+            padding-bottom: 12px; scrollbar-width: none; cursor: grab;
+        }
+        .blog-slider::-webkit-scrollbar { display: none; }
+        .blog-slider:active { cursor: grabbing; }
+        .blog-card {
+            flex: 0 0 220px; scroll-snap-align: start;
+            text-decoration: none; color: var(--text-main); display: flex; flex-direction: column;
+        }
+        .blog-thumb {
+            width: 100%; height: 250px; border-radius: 10px; overflow: hidden;
+            border: 1px solid var(--border-soft); margin-bottom: 10px; background: var(--bg-rose);
+        }
+        .blog-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.3s; }
+        .blog-card:hover .blog-thumb img { transform: scale(1.04); }
+        .blog-title { font-size: 13px; line-height: 1.45; color: var(--text-main); }
+
+        /* FAQ Sequential Auto-Open on Scroll */
         .faq-sec { padding: 45px 0 70px; max-width: 820px; margin: 0 auto; }
         .faq-box {
             background: var(--bg-rose); border: 1px solid var(--border-soft);
@@ -216,13 +252,33 @@
             display: flex; justify-content: space-between; align-items: center;
             text-align: left; font-size: 14px; color: var(--text-main); cursor: pointer; font-family: inherit;
         }
-        .faq-plus { font-size: 20px; color: var(--rose-text); font-weight: 400; transition: 0.2s; }
+        .faq-plus { font-size: 20px; color: var(--rose-text); font-weight: 400; transition: 0.25s; }
         .faq-panel {
-            max-height: 0; overflow: hidden; transition: max-height 0.25s ease;
+            max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
             padding: 0 18px; font-size: 13px; color: var(--text-soft);
         }
-        .faq-box.open .faq-panel { max-height: 180px; padding-bottom: 15px; }
+        .faq-box.open .faq-panel { max-height: 220px; padding-bottom: 15px; }
         .faq-box.open .faq-plus { transform: rotate(45deg); }
+
+        /* Occasion / Demo Modal View */
+        .occasion-modal {
+            display: none; position: fixed; inset: 0; z-index: 300;
+            background: var(--bg-page); overflow-y: auto; padding: 20px 18px 60px;
+        }
+        .occasion-modal.active { display: block; }
+        .modal-top {
+            max-width: 1120px; margin: 0 auto 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border-soft); padding-bottom: 14px;
+        }
+        .btn-back {
+            background: #fff; border: 1px solid var(--border-soft); color: var(--text-main);
+            padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;
+        }
+        .modal-grid {
+            max-width: 1120px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px;
+        }
 
         /* Floating Widget */
         .widget-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 200; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
@@ -259,6 +315,7 @@
             <a href="#how-to-order" onclick="toggleNav()">Ինչպես պատվիրել</a>
             <a href="#catalog" onclick="toggleNav()">Օրինակներ</a>
             <a href="#reviews" onclick="toggleNav()">Կարծիքներ</a>
+            <a href="#blog" onclick="toggleNav()">Բլոգ</a>
             <a href="#faq" onclick="toggleNav()">Հաճախ տրվող հարցեր</a>
             <a href="tel:+37400000000" class="call-pill">(+374) 00 00 00 00</a>
         </nav>
@@ -267,7 +324,7 @@
     <section class="hero">
         <div class="hero-box">
             <h1>ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՁԵՐ ԿԱՐԵՎՈՐ ԱՌԻԹՆԵՐԻ ՀԱՄԱՐ</h1>
-            <a href="#catalog" class="btn-rose" onclick="selectCategory('wedding', 'ՀԱՐՍԱՆԵԿԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՈՃԱԿԱՆ ԵՎ ՅՈՒՐՕՐԻՆԱԿ ԴԻԶԱՅՆՈՎ')">Հարսանեկան հրավիրատոմսեր →</a>
+            <button class="btn-rose" onclick="openOccasionPage('wedding', 'ՀԱՐՍԱՆԵԿԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՈՃԱԿԱՆ ԵՎ ՅՈՒՐՕՐԻՆԱԿ ԴԻԶԱՅՆՈՎ')">Հարսանեկան հրավիրատոմսեր →</button>
         </div>
     </section>
 
@@ -285,7 +342,7 @@
                     <li>Պատրաստ է լինում 1-2 օրում</li>
                 </ul>
                 <div class="center-cta">
-                    <a href="#catalog" class="btn-rose">Դիտել վեբ հրավիրատոմսերը</a>
+                    <button class="btn-rose" onclick="openOccasionPage('all', 'ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՑԱՆԿԱՑԱԾ ԱՌԻԹԻ ՀԱՄԱՐ')">Դիտել վեբ հրավիրատոմսերը</button>
                 </div>
             </div>
         </div>
@@ -295,23 +352,23 @@
         <div class="container">
             <h2 class="sec-heading">ՀՐԱՎԻՐԱՏՈՄՍԵՐ ԸՍՏ ԱՌԻԹԻ</h2>
             <div class="occasion-row">
-                <div class="occasion-tile" onclick="jumpToCategory('wedding', 'ՀԱՐՍԱՆԵԿԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՈՃԱԿԱՆ ԵՎ ՅՈՒՐՕՐԻՆԱԿ ԴԻԶԱՅՆՈՎ')">
+                <div class="occasion-tile" onclick="openOccasionPage('wedding', 'ՀԱՐՍԱՆԵԿԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՈՃԱԿԱՆ ԵՎ ՅՈՒՐՕՐԻՆԱԿ ԴԻԶԱՅՆՈՎ')">
                     <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80" alt="Հարսանիք">
                     <span class="occasion-label">Հարսանիք</span>
                 </div>
-                <div class="occasion-tile" onclick="jumpToCategory('birthday', 'ԾՆՆԴՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ԱՆՀԱՏԱԿԱՆՈՒԹՅՈՒՆ ՁԵՐ ՏՈՆԻ ՀԱՄԱՐ')">
+                <div class="occasion-tile" onclick="openOccasionPage('birthday', 'ԾՆՆԴՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ԱՆՀԱՏԱԿԱՆՈՒԹՅՈՒՆ ՁԵՐ ՏՈՆԻ ՀԱՄԱՐ')">
                     <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500&q=80" alt="Ծնունդ">
                     <span class="occasion-label">Ծնունդ</span>
                 </div>
-                <div class="occasion-tile" onclick="jumpToCategory('christening', 'ՄԿՐՏՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՆՈՒՐԲ ԵՎ ԱՆՀԱՏԱԿԱՆ ԴԻԶԱՅՆՈՎ')">
+                <div class="occasion-tile" onclick="openOccasionPage('christening', 'ՄԿՐՏՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՆՈՒՐԲ ԵՎ ԱՆՀԱՏԱԿԱՆ ԴԻԶԱՅՆՈՎ')">
                     <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=80" alt="Մկրտություն">
                     <span class="occasion-label">Մկրտություն</span>
                 </div>
-                <div class="occasion-tile" onclick="jumpToCategory('engagement', 'ՆՇԱՆԱԴՐՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՍԻՐՈ ՊԱՏՄՈՒԹՅՈՒՆ ԱՌԱՋԻՆ ՔԱՅԼԸ')">
+                <div class="occasion-tile" onclick="openOccasionPage('engagement', 'ՆՇԱՆԱԴՐՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՍԻՐՈ ՊԱՏՄՈՒԹՅՈՒՆ ԱՌԱՋԻՆ ՔԱՅԼԸ')">
                     <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&q=80" alt="Նշանդրեք">
-                    <span class="occasion-label">Նշանդրեք</span>
+                    <span class="occasion-label">Նշանադրություն</span>
                 </div>
-                <div class="occasion-tile" onclick="jumpToCategory('corporate', 'ԿՈՐՊՈՐԱՏԻՎ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՁԵՐ ՄԻՋՈՑԱՌՄԱՆ ՀԱՄԱՐ')">
+                <div class="occasion-tile" onclick="openOccasionPage('corporate', 'ԿՈՐՊՈՐԱՏԻՎ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՁԵՐ ՄԻՋՈՑԱՌՄԱՆ ՀԱՄԱՐ')">
                     <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=500&q=80" alt="Կորպորատիվ">
                     <span class="occasion-label">Կորպորատիվ</span>
                 </div>
@@ -319,49 +376,58 @@
         </div>
     </section>
 
+    <!-- Swipeable "Ինչպես պատվիրել հրավիրատոմս" Slider -->
     <section class="how-sec" id="how-to-order">
         <div class="container">
             <h2 class="sec-heading">ԻՆՉՊԵ՞Ս ՊԱՏՎԻՐԵԼ ՀՐԱՎԻՐԱՏՈՄՍ</h2>
-            <div class="how-card">
-                <div class="how-icon" id="how-icon">✉</div>
-                <div class="how-text" id="how-text">Ընտրեք Ձեզ դուր եկած դիզայնը</div>
+            <div class="how-slider-viewport" id="how-viewport">
+                <div class="how-track" id="how-track"></div>
             </div>
             <div class="dots-row" id="how-dots"></div>
         </div>
     </section>
 
+    <!-- Horizontal Slider "Վեբ հրավիրատոմսերի օրինակներ" -->
     <section class="catalog-sec" id="catalog">
         <div class="container">
-            <h2 class="dynamic-banner-title" id="catalog-banner">ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՕՐԻՆԱԿՆԵՐ</h2>
+            <h2 class="dynamic-banner-title" id="catalog-banner">ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐԻ ՕՐԻՆԱԿՆԵՐ</h2>
 
             <div class="filter-pills" id="filter-pills">
-                <button class="pill-btn active" onclick="selectCategory('all', 'ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՕՐԻՆԱԿՆԵՐ', this)">Բոլորը</button>
+                <button class="pill-btn active" onclick="selectCategory('all', 'ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐԻ ՕՐԻՆԱԿՆԵՐ', this)">Բոլորը</button>
                 <button class="pill-btn" onclick="selectCategory('wedding', 'ՀԱՐՍԱՆԵԿԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՈՃԱԿԱՆ ԵՎ ՅՈՒՐՕՐԻՆԱԿ ԴԻԶԱՅՆՈՎ', this)">Հարսանիք</button>
                 <button class="pill-btn" onclick="selectCategory('birthday', 'ԾՆՆԴՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ԱՆՀԱՏԱԿԱՆՈՒԹՅՈՒՆ ՁԵՐ ՏՈՆԻ ՀԱՄԱՐ', this)">Ծնունդ</button>
                 <button class="pill-btn" onclick="selectCategory('christening', 'ՄԿՐՏՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՆՈՒՐԲ ԵՎ ԱՆՀԱՏԱԿԱՆ ԴԻԶԱՅՆՈՎ', this)">Մկրտություն</button>
-                <button class="pill-btn" onclick="selectCategory('engagement', 'ՆՇԱՆԱԴՐՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՍԻՐՈ ՊԱՏՄՈՒԹՅՈՒՆ ԱՌԱՋԻՆ ՔԱՅԼԸ', this)">Նշանդրեք</button>
+                <button class="pill-btn" onclick="selectCategory('engagement', 'ՆՇԱՆԱԴՐՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՍԻՐՈ ՊԱՏՄՈՒԹՅՈՒՆ ԱՌԱՋԻՆ ՔԱՅԼԸ', this)">Նշանադրություն</button>
                 <button class="pill-btn" onclick="selectCategory('corporate', 'ԿՈՐՊՈՐԱՏԻՎ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՁԵՐ ՄԻՋՈՑԱՌՄԱՆ ՀԱՄԱՐ', this)">Կորպորատիվ</button>
             </div>
 
-            <div class="cards-grid" id="cards-grid"></div>
+            <div class="cards-slider" id="cards-slider"></div>
         </div>
     </section>
 
+    <!-- Reviews -->
     <section class="reviews-sec" id="reviews">
         <div class="container">
             <h2 class="sec-heading">ՀԱՃԱԽՈՐԴՆԵՐԻ ԿԱՐԾԻՔՆԵՐ</h2>
             <div class="review-card">
                 <div class="quote-mark">“</div>
-                <p class="review-text" id="review-text">
-                    Շատ շնորհակալ եմ գեղեցիկ ու որակյալ աշխատանքի համար։ Հրավիրատոմսերը հենց այնպես ստացվեցին, ինչպես պատկերացնում էի, և նույնիսկ ավելի լավ։ Շատ գոհ եմ վերջնական արդյունքից։
-                </p>
-                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80" alt="Կարծիք" class="reviewer-avatar" id="review-img">
-                <div class="reviewer-name" id="review-author">ՖԻՈՆԱ</div>
+                <p class="review-text" id="review-text"></p>
+                <img src="" alt="Կարծիք" class="reviewer-avatar" id="review-img">
+                <div class="reviewer-name" id="review-author"></div>
             </div>
             <div class="dots-row" id="review-dots"></div>
         </div>
     </section>
 
+    <!-- Blog Horizontal Slider -->
+    <section class="blog-sec" id="blog">
+        <div class="container">
+            <h2 class="sec-heading">ԲԼՈԳ</h2>
+            <div class="blog-slider" id="blog-slider"></div>
+        </div>
+    </section>
+
+    <!-- FAQ (Sequential auto-open when scrolling down) -->
     <section class="faq-sec container" id="faq">
         <h2 class="sec-heading">ՀԱՃԱԽ ՏՐՎՈՂ ՀԱՐՑԵՐ</h2>
 
@@ -378,7 +444,7 @@
                 <span>Որտե՞ղ կարող եմ տեսնել վեբ հրավիրատոմսերի օրինակները</span>
                 <span class="faq-plus">+</span>
             </button>
-            <div class="faq-panel">Վերևի կատալոգում կարող եք սեղմել «Դիտել» կոճակը ցանկացած օրինակի վրա և փորձարկել կայքը բրաուզերում կամ հեռախոսով։</div>
+            <div class="faq-panel">Կատալոգում կարող եք սեղմել «Դիտել» կոճակը ցանկացած օրինակի վրա և փորձարկել կայքը բրաուզերում կամ հեռախոսով։</div>
         </div>
 
         <div class="faq-box">
@@ -399,12 +465,37 @@
 
         <div class="faq-box">
             <button class="faq-trigger" onclick="toggleFaq(this)">
+                <span>Հրավիրատոմսի արժեքը կախվա՞ծ է հյուրերի քանակից</span>
+                <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel">Ո՛չ, հյուրերի քանակի սահմանափակում չկա՝ արժեքը մնում է նույնը։</div>
+        </div>
+
+        <div class="faq-box">
+            <button class="faq-trigger" onclick="toggleFaq(this)">
                 <span>Կաշխատի՞ վեբ հրավիրատոմսը Հայաստանից դուրս</span>
                 <span class="faq-plus">+</span>
             </button>
             <div class="faq-panel">Այո՛, վեբ հրավիրատոմսը հասանելի է աշխարհի ցանկացած երկրից։</div>
         </div>
     </section>
+
+    <!-- Dedicated Occasion View (opens when clicking an occasion or category) -->
+    <div class="occasion-modal" id="occasion-modal">
+        <div class="modal-top">
+            <button class="btn-back" onclick="closeOccasionPage()">← Հետ գլխավոր էջ</button>
+            <h2 id="modal-title" style="font-size: 18px; text-align: right;"></h2>
+        </div>
+        <div class="filter-pills" id="modal-pills">
+            <button class="pill-btn" data-cat="all" onclick="filterModal('all', 'ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՑԱՆԿԱՑԱԾ ԱՌԻԹԻ ՀԱՄԱՐ', this)">Բոլորը</button>
+            <button class="pill-btn" data-cat="wedding" onclick="filterModal('wedding', 'ՀԱՐՍԱՆԵԿԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՈՃԱԿԱՆ ԵՎ ՅՈՒՐՕՐԻՆԱԿ ԴԻԶԱՅՆՈՎ', this)">Հարսանիք</button>
+            <button class="pill-btn" data-cat="birthday" onclick="filterModal('birthday', 'ԾՆՆԴՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ԱՆՀԱՏԱԿԱՆՈՒԹՅՈՒՆ ՁԵՐ ՏՈՆԻ ՀԱՄԱՐ', this)">Ծնունդ</button>
+            <button class="pill-btn" data-cat="christening" onclick="filterModal('christening', 'ՄԿՐՏՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՆՈՒՐԲ ԵՎ ԱՆՀԱՏԱԿԱՆ ԴԻԶԱՅՆՈՎ', this)">Մկրտություն</button>
+            <button class="pill-btn" data-cat="engagement" onclick="filterModal('engagement', 'ՆՇԱՆԱԴՐՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՍԻՐՈ ՊԱՏՄՈՒԹՅՈՒՆ ԱՌԱՋԻՆ ՔԱՅԼԸ', this)">Նշանադրություն</button>
+            <button class="pill-btn" data-cat="corporate" onclick="filterModal('corporate', 'ԿՈՐՊՈՐԱՏԻՎ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՁԵՐ ՄԻՋՈՑԱՌՄԱՆ ՀԱՄԱՐ', this)">Կորպորատիվ</button>
+        </div>
+        <div class="modal-grid" id="modal-grid"></div>
+    </div>
 
     <div class="widget-wrap">
         <div class="widget-drawer" id="widget-drawer">
@@ -470,6 +561,18 @@
                 timer: "Մնացել է 1 օր 18:00:59",
                 image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=80",
                 demoUrl: "#"
+            },
+            {
+                id: "E-105",
+                title: "Սիրո Պատմություն",
+                category: "engagement",
+                catLabel: "Նշանադրություն",
+                price: "19 900 ֏",
+                oldPrice: "",
+                saleTag: "",
+                timer: "",
+                image: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=500&q=80",
+                demoUrl: "#"
             }
         ];
 
@@ -493,86 +596,173 @@
             }
         ];
 
-        let activeCat = "all";
+        const blogPosts = [
+            {
+                title: "Հարսանիքի բյուջե. ինչպե՞ս պլանավորել առանց ավելորդ սթրեսի",
+                img: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500&q=80",
+                url: "#faq"
+            },
+            {
+                title: "Ի՞նչ խմիչքներ ընտրել հարսանիքի և միջոցառումների համար",
+                img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500&q=80",
+                url: "#faq"
+            },
+            {
+                title: "Հարսանեկան դրես կոդ. ինչպե՞ս ճիշտ նշել հրավիրատոմսում",
+                img: "https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=500&q=80",
+                url: "#faq"
+            },
+            {
+                title: "Էլեկտրոնային հրավիրատոմս՝ հյուրերի պատասխանները հեշտ հավաքելու համար",
+                img: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=500&q=80",
+                url: "#faq"
+            }
+        ];
 
-        function toggleNav() {
-            document.getElementById("drawer-nav").classList.toggle("open");
+        function buildCardHTML(item) {
+            const msg = encodeURIComponent(`Բարև Ձեզ, ուզում եմ պատվիրել «${item.title}» (${item.id}) վեբ հրավիրատոմսը։`);
+            const waUrl = `https://wa.me/${WA_PHONE}?text=${msg}`;
+            return `
+                <div class="phone-stage">
+                    ${item.timer ? `<span class="timer-tag">${item.timer}</span>` : ""}
+                    <div class="phone-shell">
+                        <img src="${item.image}" alt="${item.title}" draggable="false">
+                    </div>
+                </div>
+                <div class="inv-body">
+                    <div class="inv-top">
+                        <div>
+                            <div class="inv-title">${item.title}</div>
+                            <div class="inv-sub">${item.catLabel} | ${item.id}</div>
+                        </div>
+                        <div class="inv-prices">
+                            ${item.oldPrice ? `<span class="old-val">${item.saleTag ? `<span class="sale-pill">${item.saleTag}</span>` : ""}${item.oldPrice}</span>` : ""}
+                            <span class="cur-val">${item.price}</span>
+                        </div>
+                    </div>
+                    <div class="inv-btns">
+                        <a href="${item.demoUrl}" target="_blank" class="btn-view">Դիտել</a>
+                        <a href="${waUrl}" target="_blank" class="btn-buy">Պատվիրել</a>
+                    </div>
+                </div>
+            `;
         }
 
-        function renderCards() {
-            const grid = document.getElementById("cards-grid");
-            grid.innerHTML = "";
-            const list = activeCat === "all"
-                ? invitations
-                : invitations.filter(x => x.category === activeCat);
-
+        function renderSliderCards(cat = "all") {
+            const slider = document.getElementById("cards-slider");
+            slider.innerHTML = "";
+            const list = cat === "all" ? invitations : invitations.filter(x => x.category === cat);
             list.forEach(item => {
-                const msg = encodeURIComponent(`Բարև Ձեզ, ուզում եմ պատվիրել «${item.title}» (${item.id}) վեբ հրավիրատոմսը։`);
-                const waUrl = `https://wa.me/${WA_PHONE}?text=${msg}`;
-
-                const el = document.createElement("div");
-                el.className = "inv-card";
-                el.innerHTML = `
-                    <div class="phone-stage">
-                        ${item.timer ? `<span class="timer-tag">${item.timer}</span>` : ""}
-                        <div class="phone-shell">
-                            <img src="${item.image}" alt="${item.title}">
-                        </div>
-                    </div>
-                    <div class="inv-body">
-                        <div class="inv-top">
-                            <div>
-                                <div class="inv-title">${item.title}</div>
-                                <div class="inv-sub">${item.catLabel} | ${item.id}</div>
-                            </div>
-                            <div class="inv-prices">
-                                ${item.oldPrice ? `<span class="old-val">${item.saleTag ? `<span class="sale-pill">${item.saleTag}</span>` : ""}${item.oldPrice}</span>` : ""}
-                                <span class="cur-val">${item.price}</span>
-                            </div>
-                        </div>
-                        <div class="inv-btns">
-                            <a href="${item.demoUrl}" target="_blank" class="btn-view">Դիտել</a>
-                            <a href="${waUrl}" target="_blank" class="btn-buy">Պատվիրել</a>
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(el);
+                const div = document.createElement("div");
+                div.className = "inv-card";
+                div.innerHTML = buildCardHTML(item);
+                slider.appendChild(div);
             });
+            slider.scrollLeft = 0;
         }
 
         function selectCategory(cat, bannerText, btnEl) {
-            activeCat = cat;
             document.getElementById("catalog-banner").textContent = bannerText;
-            document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
-            if (btnEl) {
-                btnEl.classList.add("active");
-            } else {
-                const match = Array.from(document.querySelectorAll(".pill-btn")).find(b => {
-                    const map = { all: "Բոլորը", wedding: "Հարսանիք", birthday: "Ծնունդ", christening: "Մկրտություն", engagement: "Նշանդրեք", corporate: "Կորպորատիվ" };
-                    return b.textContent.trim() === map[cat];
-                });
-                if (match) match.classList.add("active");
-            }
-            renderCards();
+            document.querySelectorAll("#filter-pills .pill-btn").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            renderSliderCards(cat);
         }
 
-        function jumpToCategory(cat, bannerText) {
-            selectCategory(cat, bannerText, null);
-            document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+        // Occasion dedicated view (as in the 38s video when selecting an occasion)
+        function openOccasionPage(cat, titleText) {
+            const modal = document.getElementById("occasion-modal");
+            document.getElementById("modal-title").textContent = titleText;
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+
+            document.querySelectorAll("#modal-pills .pill-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.cat === cat);
+            });
+            renderModalGrid(cat);
         }
 
-        // Steps slider
+        function filterModal(cat, titleText, btnEl) {
+            document.getElementById("modal-title").textContent = titleText;
+            document.querySelectorAll("#modal-pills .pill-btn").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            renderModalGrid(cat);
+        }
+
+        function renderModalGrid(cat) {
+            const grid = document.getElementById("modal-grid");
+            grid.innerHTML = "";
+            const list = cat === "all" ? invitations : invitations.filter(x => x.category === cat);
+            list.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "inv-card";
+                card.innerHTML = buildCardHTML(item);
+                grid.appendChild(card);
+            });
+        }
+
+        function closeOccasionPage() {
+            document.getElementById("occasion-modal").classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        // Swipeable "How to order" slider with touch + pointer drag
         let stepIdx = 0;
-        function drawSteps() {
-            document.getElementById("how-icon").textContent = steps[stepIdx].icon;
-            document.getElementById("how-text").textContent = steps[stepIdx].text;
+        function initHowSlider() {
+            const track = document.getElementById("how-track");
             const dots = document.getElementById("how-dots");
-            dots.innerHTML = "";
-            steps.forEach((_, i) => {
-                const d = document.createElement("button");
-                d.className = `dot-btn ${i === stepIdx ? "active" : ""}`;
-                d.onclick = () => { stepIdx = i; drawSteps(); };
-                dots.appendChild(d);
+            const viewport = document.getElementById("how-viewport");
+
+            track.innerHTML = steps.map(s => `
+                <div class="how-slide">
+                    <div class="how-icon">${s.icon}</div>
+                    <div class="how-text">${s.text}</div>
+                </div>
+            `).join("");
+
+            function updateHow() {
+                track.style.transform = `translateX(-${stepIdx * 100}%)`;
+                dots.innerHTML = "";
+                steps.forEach((_, i) => {
+                    const b = document.createElement("button");
+                    b.className = `dot-btn ${i === stepIdx ? "active" : ""}`;
+                    b.onclick = () => { stepIdx = i; updateHow(); };
+                    dots.appendChild(b);
+                });
+            }
+
+            let startX = 0;
+            let dragging = false;
+
+            viewport.addEventListener("pointerdown", e => {
+                startX = e.clientX;
+                dragging = true;
+            });
+            window.addEventListener("pointerup", e => {
+                if (!dragging) return;
+                dragging = false;
+                const diff = e.clientX - startX;
+                if (diff < -40) stepIdx = (stepIdx + 1) % steps.length;
+                else if (diff > 40) stepIdx = (stepIdx - 1 + steps.length) % steps.length;
+                updateHow();
+            });
+
+            updateHow();
+        }
+
+        // Drag-to-scroll helper for horizontal sliders (Catalog & Blog)
+        function enableDragScroll(el) {
+            let isDown = false, startX = 0, scrollLeft = 0;
+            el.addEventListener("mousedown", e => {
+                isDown = true;
+                startX = e.pageX - el.offsetLeft;
+                scrollLeft = el.scrollLeft;
+            });
+            window.addEventListener("mouseup", () => { isDown = false; });
+            el.addEventListener("mousemove", e => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - el.offsetLeft;
+                el.scrollLeft = scrollLeft - (x - startX) * 1.4;
             });
         }
 
@@ -593,14 +783,60 @@
             });
         }
 
+        // Blog slider
+        function drawBlog() {
+            const slider = document.getElementById("blog-slider");
+            slider.innerHTML = "";
+            blogPosts.forEach(post => {
+                const a = document.createElement("a");
+                a.className = "blog-card";
+                a.href = post.url;
+                a.innerHTML = `
+                    <div class="blog-thumb"><img src="${post.img}" alt="${post.title}" draggable="false"></div>
+                    <div class="blog-title">${post.title}</div>
+                `;
+                slider.appendChild(a);
+            });
+        }
+
+        // FAQ manual toggle + sequential auto-open on scroll
         function toggleFaq(btn) {
             btn.parentElement.classList.toggle("open");
         }
 
-        renderCards();
-        drawSteps();
+        function initSequentialFaqScroll() {
+            const faqSec = document.getElementById("faq");
+            const boxes = Array.from(document.querySelectorAll("#faq .faq-box"));
+            let triggered = false;
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !triggered) {
+                        triggered = true;
+                        boxes.forEach((box, index) => {
+                            setTimeout(() => {
+                                box.classList.add("open");
+                            }, index * 260);
+                        });
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            observer.observe(faqSec);
+        }
+
+        function toggleNav() {
+            document.getElementById("drawer-nav").classList.toggle("open");
+        }
+
+        renderSliderCards("all");
+        initHowSlider();
         drawReviews();
-        setInterval(() => { stepIdx = (stepIdx + 1) % steps.length; drawSteps(); }, 4000);
+        drawBlog();
+        initSequentialFaqScroll();
+        enableDragScroll(document.getElementById("cards-slider"));
+        enableDragScroll(document.getElementById("blog-slider"));
     </script>
 </body>
 </html>
