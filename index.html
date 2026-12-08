@@ -96,26 +96,39 @@
         .benefit-list li::before { content: "✓"; color: var(--rose-text); font-weight: 700; font-size: 16px; }
         .center-cta { text-align: center; }
 
-        /* Marquee Sliders for Occasions, Catalog, Blog */
+        /* Continuous Marquee Sliders */
         .occasions-sec, .catalog-sec, .blog-sec { padding: 42px 0 20px; }
         .sec-heading, .dynamic-banner-title { text-align: center; font-size: 22px; margin-bottom: 22px; }
 
         .marquee-viewport {
-            overflow-x: auto; overflow-y: hidden;
-            scrollbar-width: none; -webkit-overflow-scrolling: touch;
-            touch-action: pan-y; cursor: grab; user-select: none;
+            overflow: hidden;
+            width: 100%;
+            touch-action: pan-y;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
             padding-bottom: 8px;
         }
-        .marquee-viewport::-webkit-scrollbar { display: none; }
         .marquee-viewport:active { cursor: grabbing; }
 
         .marquee-track {
-            display: flex; gap: 16px; width: max-content;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            gap: 16px;
+            width: max-content;
+            will-change: transform;
         }
 
         .occasion-tile {
-            position: relative; flex: 0 0 185px; height: 225px; border-radius: 12px;
-            overflow: hidden; cursor: pointer; border: 1px solid var(--border-soft);
+            position: relative;
+            flex: 0 0 185px;
+            width: 185px;
+            height: 225px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border-soft);
         }
         .occasion-tile img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
         .occasion-label {
@@ -126,6 +139,7 @@
 
         .inv-card {
             flex: 0 0 275px;
+            width: 275px;
             background: #fff; border: 1px solid var(--border-soft); border-radius: 14px;
             overflow: hidden; display: flex; flex-direction: column;
         }
@@ -169,6 +183,7 @@
 
         .blog-card {
             flex: 0 0 210px;
+            width: 210px;
             text-decoration: none; color: var(--text-main); display: flex; flex-direction: column;
         }
         .blog-thumb {
@@ -727,7 +742,7 @@
             const track = document.getElementById("occasion-track");
             const list = [...occasionItems, ...occasionItems, ...occasionItems];
             track.innerHTML = list.map(item => `
-                <div class="occasion-tile" onclick="if(!window.__wasDragging) openOccasionPage('${item.cat}', '${item.title}')">
+                <div class="occasion-tile" data-cat="${item.cat}" data-title="${item.title}">
                     <img src="${item.img}" alt="${item.label}" draggable="false">
                     <span class="occasion-label">${item.label}</span>
                 </div>
@@ -744,102 +759,137 @@
             const track = document.getElementById("blog-track");
             const list = [...blogPosts, ...blogPosts, ...blogPosts];
             track.innerHTML = list.map(post => `
-                <a class="blog-card" href="${post.url}" draggable="false" onclick="if(window.__wasDragging) event.preventDefault()">
+                <a class="blog-card" href="${post.url}" draggable="false">
                     <div class="blog-thumb"><img src="${post.img}" alt="${post.title}" draggable="false"></div>
                     <div class="blog-title">${post.title}</div>
                 </a>
             `).join("");
         }
 
-        // Continuous left movement + touch/mouse swipe on iOS & Android
-        function initContinuousMarquee(viewport, track, pxPerSecond = 34) {
+        // Reliable continuous left-scrolling marquee + touch/pointer swipe
+        function initContinuousMarquee(viewport, track, pxPerSecond = 34, onTileClick = null) {
             let offset = 0;
-            let paused = false;
+            let cycleWidth = 0;
+            let isDragging = false;
+            let isTouching = false;
             let resumeTimer = null;
-            let isPointerDown = false;
             let startX = 0;
-            let dragStartOffset = 0;
-            let moved = 0;
+            let startOffset = 0;
+            let movedDistance = 0;
             let lastTime = performance.now();
 
-            function getCycleWidth() {
-                return track.scrollWidth / 3;
+            function measureCycle() {
+                const total = track.scrollWidth;
+                if (total > 0) {
+                    const prevCycle = cycleWidth;
+                    cycleWidth = total / 3;
+                    if (prevCycle === 0) {
+                        offset = cycleWidth;
+                    } else {
+                        offset = cycleWidth + ((offset - prevCycle) % cycleWidth + cycleWidth) % cycleWidth;
+                    }
+                    applyTransform();
+                }
             }
 
-            function normalizeOffset() {
-                const cycle = getCycleWidth();
-                if (cycle <= 0) return;
-                while (offset >= cycle * 2) offset -= cycle;
-                while (offset < cycle * 0.5) offset += cycle;
+            function wrapOffset() {
+                if (cycleWidth <= 0) return;
+                while (offset >= cycleWidth * 2) offset -= cycleWidth;
+                while (offset < cycleWidth * 0.5) offset += cycleWidth;
             }
 
             function applyTransform() {
                 track.style.transform = `translate3d(${-offset}px, 0, 0)`;
             }
 
-            function pauseFor(ms = 1200) {
-                paused = true;
+            function pauseTemporarily(delay = 900) {
+                isTouching = true;
                 if (resumeTimer) clearTimeout(resumeTimer);
                 resumeTimer = setTimeout(() => {
-                    if (!isPointerDown) paused = false;
-                }, ms);
+                    if (!isDragging) isTouching = false;
+                }, delay);
             }
 
-            // Initialize in middle copy so both left and right swipes have plenty of items
-            requestAnimationFrame(() => {
-                const cycle = getCycleWidth();
-                if (cycle > 0) {
-                    offset = cycle;
-                    applyTransform();
-                }
+            measureCycle();
+            window.addEventListener("resize", measureCycle);
+            track.querySelectorAll("img").forEach(img => {
+                img.addEventListener("load", measureCycle);
             });
 
             viewport.addEventListener("pointerdown", e => {
-                if (e.target.closest("a")) return;
-                isPointerDown = true;
-                paused = true;
-                moved = 0;
-                window.__wasDragging = false;
+                if (e.target.closest("a.btn-view, a.btn-buy")) return;
+                measureCycle();
+                isDragging = true;
+                isTouching = true;
+                movedDistance = 0;
                 startX = e.clientX;
-                dragStartOffset = offset;
+                startOffset = offset;
                 if (resumeTimer) clearTimeout(resumeTimer);
             });
 
             window.addEventListener("pointermove", e => {
-                if (!isPointerDown) return;
+                if (!isDragging) return;
                 const dx = e.clientX - startX;
-                moved = Math.max(moved, Math.abs(dx));
-                offset = dragStartOffset - dx;
-                normalizeOffset();
+                movedDistance = Math.max(movedDistance, Math.abs(dx));
+                offset = startOffset - dx;
+                wrapOffset();
                 applyTransform();
             });
 
-            window.addEventListener("pointerup", () => {
-                if (!isPointerDown) return;
-                isPointerDown = false;
-                if (moved > 6) {
-                    window.__wasDragging = true;
-                    setTimeout(() => { window.__wasDragging = false; }, 80);
+            window.addEventListener("pointerup", e => {
+                if (!isDragging) return;
+                isDragging = false;
+                const wasClick = movedDistance < 7;
+                pauseTemporarily(850);
+
+                if (wasClick) {
+                    const tile = e.target.closest(".occasion-tile");
+                    if (tile && typeof onTileClick === "function") {
+                        onTileClick(tile.dataset.cat, tile.dataset.title);
+                        return;
+                    }
+                    const blogLink = e.target.closest("a.blog-card");
+                    if (blogLink && blogLink.getAttribute("href")) {
+                        const href = blogLink.getAttribute("href");
+                        if (href.startsWith("#")) {
+                            const target = document.querySelector(href);
+                            if (target) target.scrollIntoView({ behavior: "smooth" });
+                        }
+                    }
                 }
-                pauseFor(900);
             });
 
             viewport.addEventListener("touchstart", () => {
-                pauseFor(1200);
+                measureCycle();
+                pauseTemporarily(1100);
             }, { passive: true });
 
-            function frame(now) {
+            viewport.addEventListener("touchmove", () => {
+                pauseTemporarily(1100);
+            }, { passive: true });
+
+            viewport.addEventListener("touchend", () => {
+                pauseTemporarily(850);
+            }, { passive: true });
+
+            function step(now) {
                 const dt = Math.min(0.05, (now - lastTime) / 1000);
                 lastTime = now;
-                if (!paused && !isPointerDown) {
+
+                if (cycleWidth <= 0) {
+                    measureCycle();
+                }
+
+                if (cycleWidth > 0 && !isDragging && !isTouching) {
                     offset += pxPerSecond * dt;
-                    normalizeOffset();
+                    wrapOffset();
                     applyTransform();
                 }
-                requestAnimationFrame(frame);
+
+                requestAnimationFrame(step);
             }
 
-            requestAnimationFrame(frame);
+            requestAnimationFrame(step);
         }
 
         // Occasion dedicated view
@@ -879,7 +929,7 @@
             document.body.style.overflow = "";
         }
 
-        // Swipeable + Auto Slider with Loading Progress Dots (no left gap while dragging)
+        // Swipeable + Auto Slider with Loading Progress Dots
         let stepIdx = 0;
         const STEP_DURATION = 3600;
         let progressRaf = null;
@@ -1047,9 +1097,22 @@
         drawReviews();
         initHowSlider();
 
-        initContinuousMarquee(document.getElementById("occasion-viewport"), document.getElementById("occasion-track"), 32);
-        initContinuousMarquee(document.getElementById("catalog-viewport"), document.getElementById("catalog-track"), 42);
-        initContinuousMarquee(document.getElementById("blog-viewport"), document.getElementById("blog-track"), 35);
+        initContinuousMarquee(
+            document.getElementById("occasion-viewport"),
+            document.getElementById("occasion-track"),
+            34,
+            openOccasionPage
+        );
+        initContinuousMarquee(
+            document.getElementById("catalog-viewport"),
+            document.getElementById("catalog-track"),
+            42
+        );
+        initContinuousMarquee(
+            document.getElementById("blog-viewport"),
+            document.getElementById("blog-track"),
+            36
+        );
 
         initSequentialFaqScroll();
     </script>
