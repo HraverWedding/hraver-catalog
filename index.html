@@ -117,10 +117,10 @@
             padding: 4px 12px; border-radius: 14px; font-size: 13px; font-weight: 500;
         }
 
-        /* How to Order Swipeable + Auto Slider */
+        /* How to Order Swipeable + Auto Slider with Loading Dots */
         .how-sec { padding: 45px 0 20px; }
         .how-slider-viewport {
-            overflow: hidden; max-width: 760px; margin: 0 auto 14px;
+            overflow: hidden; max-width: 760px; margin: 0 auto 16px;
             border-radius: 12px; touch-action: pan-y; cursor: grab; user-select: none;
         }
         .how-slider-viewport:active { cursor: grabbing; }
@@ -133,27 +133,40 @@
         }
         .how-icon { font-size: 34px; color: var(--rose-text); margin-bottom: 12px; }
         .how-text { font-size: 15px; color: var(--text-main); }
-        .dots-row { display: flex; justify-content: center; gap: 8px; }
-        .dot-btn {
-            width: 8px; height: 8px; border-radius: 50%; border: none;
-            background: #d8c7c7; cursor: pointer; padding: 0; transition: 0.25s;
-        }
-        .dot-btn.active { background: var(--rose-btn); width: 20px; border-radius: 6px; }
 
-        /* Catalog Horizontal Slider (without top filter buttons) */
+        .dots-row { display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .dot-btn {
+            width: 7px; height: 7px; border-radius: 50%; border: none;
+            background: #e5d4d4; cursor: pointer; padding: 0;
+            position: relative; overflow: hidden; transition: width 0.25s ease, border-radius 0.25s ease, background 0.25s ease;
+        }
+        .dot-btn.active {
+            width: 34px; height: 7px; border-radius: 999px;
+            background: #ead7d7;
+        }
+        .dot-fill {
+            display: none; position: absolute; top: 0; left: 0; bottom: 0;
+            width: 0%; background: var(--rose-btn); border-radius: 999px;
+        }
+        .dot-btn.active .dot-fill {
+            display: block;
+        }
+
+        /* Catalog Continuous Left-Scrolling Slider */
         .catalog-sec { padding: 45px 0 25px; }
         .dynamic-banner-title {
             text-align: center; font-size: 21px; margin-bottom: 22px;
         }
 
         .cards-slider {
-            display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
-            padding: 4px 2px 14px; scrollbar-width: thin; scrollbar-color: var(--rose-btn) transparent;
-            cursor: grab;
+            display: flex; gap: 18px; overflow-x: auto;
+            padding: 4px 2px 14px; scrollbar-width: none;
+            cursor: grab; user-select: none;
         }
+        .cards-slider::-webkit-scrollbar { display: none; }
         .cards-slider:active { cursor: grabbing; }
         .inv-card {
-            flex: 0 0 275px; scroll-snap-align: start;
+            flex: 0 0 275px;
             background: #fff; border: 1px solid var(--border-soft); border-radius: 14px;
             overflow: hidden; display: flex; flex-direction: column;
         }
@@ -279,39 +292,39 @@
             display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px;
         }
 
-        /* Animated Radial Contact Widget (FB, IG, WA, TG + Help) */
+        /* Animated Radial Contact Widget (FB, IG, WA, TG + Help hides when open) */
         .widget-wrap {
             position: fixed; bottom: 22px; right: 20px; z-index: 200;
-            width: 54px; height: 118px;
+            width: 56px; height: 122px;
         }
         .social-orbit {
-            position: absolute; bottom: 64px; right: 0;
-            width: 54px; height: 54px; pointer-events: none;
+            position: absolute; bottom: 66px; right: 0;
+            width: 56px; height: 56px; pointer-events: none;
         }
         .social-orbit.open { pointer-events: auto; }
 
         .s-btn {
             position: absolute; top: 5px; left: 5px;
-            width: 44px; height: 44px; border-radius: 50%;
+            width: 46px; height: 46px; border-radius: 50%;
             background: #fff; border: 1.5px solid #e2c2c2;
             color: var(--rose-text); text-decoration: none;
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
             opacity: 0; transform: translate(0, 0) scale(0.35);
             transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease, background 0.2s;
         }
-        .s-btn svg { width: 20px; height: 20px; fill: currentColor; }
-        .s-btn:hover { background: var(--bg-rose); transform: scale(1.06); }
+        .s-btn svg { width: 21px; height: 21px; fill: currentColor; }
+        .s-btn:hover { background: var(--bg-rose); }
 
-        /* Radial fan-out positions when open */
+        /* Radial positions matching video_1.mp4 */
         .social-orbit.open .s-fb {
             opacity: 1;
-            transform: translate(0px, -60px) scale(1);
+            transform: translate(0px, -58px) scale(1);
             transition-delay: 0.03s;
         }
         .social-orbit.open .s-ig {
             opacity: 1;
-            transform: translate(-56px, -24px) scale(1);
+            transform: translate(-56px, -22px) scale(1);
             transition-delay: 0.07s;
         }
         .social-orbit.open .s-wa {
@@ -321,13 +334,13 @@
         }
         .social-orbit.open .s-tg {
             opacity: 1;
-            transform: translate(0px, 60px) scale(1);
+            transform: translate(0px, 58px) scale(1);
             transition-delay: 0.15s;
         }
 
         .w-main {
-            position: absolute; bottom: 64px; right: 0;
-            width: 54px; height: 54px; border-radius: 50%; border: none;
+            position: absolute; bottom: 66px; right: 0;
+            width: 56px; height: 56px; border-radius: 50%; border: none;
             background: var(--rose-btn); color: #fff; font-size: 22px; cursor: pointer;
             box-shadow: 0 6px 16px rgba(197, 132, 132, 0.35);
             display: flex; align-items: center; justify-content: center;
@@ -338,11 +351,17 @@
 
         .w-help {
             position: absolute; bottom: 0; right: 0;
-            width: 54px; height: 54px; border-radius: 50%;
+            width: 56px; height: 56px; border-radius: 50%;
             background: var(--rose-btn); color: #fff; text-decoration: none;
-            font-size: 22px; font-weight: 500;
+            font-size: 24px; font-weight: 400;
             display: flex; align-items: center; justify-content: center;
             box-shadow: 0 6px 16px rgba(197, 132, 132, 0.3);
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+        .w-help.hidden-help {
+            opacity: 0;
+            transform: scale(0.6);
+            pointer-events: none;
         }
 
         footer { text-align: center; padding: 22px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-soft); }
@@ -425,7 +444,7 @@
         </div>
     </section>
 
-    <!-- Swipeable + Auto Slider: Ինչպես պատվիրել հրավիրատոմս -->
+    <!-- Swipeable + Auto Slider with Loading Dots -->
     <section class="how-sec" id="how-to-order">
         <div class="container">
             <h2 class="sec-heading">ԻՆՉՊԵ՞Ս ՊԱՏՎԻՐԵԼ ՀՐԱՎԻՐԱՏՈՄՍ</h2>
@@ -436,7 +455,7 @@
         </div>
     </section>
 
-    <!-- Horizontal Slider: Վեբ հրավիրատոմսերի օրինակներ (առանց վերևի ֆիլտրի կոճակների) -->
+    <!-- Horizontal Continuous Left-Scrolling Slider -->
     <section class="catalog-sec" id="catalog">
         <div class="container">
             <h2 class="dynamic-banner-title">ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐԻ ՕՐԻՆԱԿՆԵՐ</h2>
@@ -536,7 +555,7 @@
         <div class="modal-grid" id="modal-grid"></div>
     </div>
 
-    <!-- Animated Contact Widget (FB, IG, WA, TG + Help) -->
+    <!-- Animated Contact Widget -->
     <div class="widget-wrap">
         <div class="social-orbit" id="social-orbit">
             <a href="https://facebook.com/ՔՈ_FACEBOOK" target="_blank" class="s-btn s-fb" title="Facebook" aria-label="Facebook">
@@ -554,7 +573,7 @@
         </div>
 
         <button class="w-main" id="w-main-btn" onclick="toggleSocialWidget()" aria-label="Կապ">💬</button>
-        <a href="#faq" class="w-help" title="Հարցեր">?</a>
+        <a href="#faq" class="w-help" id="w-help-btn" title="Հարցեր">?</a>
     </div>
 
     <footer>
@@ -701,13 +720,55 @@
 
         function renderSliderCards() {
             const slider = document.getElementById("cards-slider");
-            slider.innerHTML = "";
-            invitations.forEach(item => {
-                const div = document.createElement("div");
-                div.className = "inv-card";
-                div.innerHTML = buildCardHTML(item);
-                slider.appendChild(div);
+            // Duplicate cards once for seamless continuous left scroll
+            const doubled = [...invitations, ...invitations];
+            slider.innerHTML = doubled.map(item => `<div class="inv-card">${buildCardHTML(item)}</div>`).join("");
+        }
+
+        // Continuous left scroll + touch/mouse swipe support
+        function initContinuousCatalogScroll() {
+            const slider = document.getElementById("cards-slider");
+            let isDragging = false;
+            let isPaused = false;
+            let startX = 0;
+            let startScrollLeft = 0;
+
+            slider.addEventListener("pointerdown", e => {
+                if (e.target.closest("a")) return;
+                isDragging = true;
+                isPaused = true;
+                startX = e.pageX;
+                startScrollLeft = slider.scrollLeft;
             });
+
+            window.addEventListener("pointerup", () => {
+                if (isDragging) {
+                    isDragging = false;
+                    setTimeout(() => { isPaused = false; }, 600);
+                }
+            });
+
+            slider.addEventListener("pointermove", e => {
+                if (!isDragging) return;
+                e.preventDefault();
+                const dx = e.pageX - startX;
+                slider.scrollLeft = startScrollLeft - dx * 1.25;
+            });
+
+            slider.addEventListener("mouseenter", () => { isPaused = true; });
+            slider.addEventListener("mouseleave", () => { if (!isDragging) isPaused = false; });
+
+            function stepScroll() {
+                if (!isPaused) {
+                    slider.scrollLeft += 0.85;
+                    const halfWidth = slider.scrollWidth / 2;
+                    if (halfWidth > 0 && slider.scrollLeft >= halfWidth) {
+                        slider.scrollLeft -= halfWidth;
+                    }
+                }
+                requestAnimationFrame(stepScroll);
+            }
+            requestAnimationFrame(stepScroll);
         }
 
         // Occasion dedicated view
@@ -747,8 +808,12 @@
             document.body.style.overflow = "";
         }
 
-        // Auto + Swipeable "How to order" slider
+        // Swipeable + Auto Slider with Loading Progress Dots
         let stepIdx = 0;
+        const STEP_DURATION = 3600;
+        let progressRaf = null;
+        let slideStartTime = 0;
+
         function initHowSlider() {
             const track = document.getElementById("how-track");
             const dots = document.getElementById("how-dots");
@@ -761,30 +826,49 @@
                 </div>
             `).join("");
 
-            function updateHow() {
-                track.style.transform = `translateX(-${stepIdx * 100}%)`;
-                dots.innerHTML = "";
-                steps.forEach((_, i) => {
-                    const b = document.createElement("button");
-                    b.className = `dot-btn ${i === stepIdx ? "active" : ""}`;
-                    b.onclick = () => { stepIdx = i; updateHow(); restartAuto(); };
-                    dots.appendChild(b);
+            dots.innerHTML = steps.map((_, i) => `
+                <button type="button" class="dot-btn" aria-label="Step ${i + 1}">
+                    <span class="dot-fill"></span>
+                </button>
+            `).join("");
+
+            const dotBtns = Array.from(dots.querySelectorAll(".dot-btn"));
+            dotBtns.forEach((btn, i) => {
+                btn.addEventListener("click", () => {
+                    goToStep(i);
+                });
+            });
+
+            function setActiveDotClasses() {
+                dotBtns.forEach((btn, i) => {
+                    btn.classList.toggle("active", i === stepIdx);
+                    const fill = btn.querySelector(".dot-fill");
+                    if (fill) fill.style.width = "0%";
                 });
             }
 
-            let autoTimer = null;
-            function startAuto() {
-                stopAuto();
-                autoTimer = setInterval(() => {
+            function animateProgress(now) {
+                if (!slideStartTime) slideStartTime = now;
+                const elapsed = now - slideStartTime;
+                const pct = Math.min(100, (elapsed / STEP_DURATION) * 100);
+
+                const activeFill = dotBtns[stepIdx]?.querySelector(".dot-fill");
+                if (activeFill) activeFill.style.width = `${pct}%`;
+
+                if (elapsed >= STEP_DURATION) {
                     stepIdx = (stepIdx + 1) % steps.length;
-                    updateHow();
-                }, 3500);
+                    track.style.transform = `translateX(-${stepIdx * 100}%)`;
+                    setActiveDotClasses();
+                    slideStartTime = now;
+                }
+                progressRaf = requestAnimationFrame(animateProgress);
             }
-            function stopAuto() {
-                if (autoTimer) clearInterval(autoTimer);
-            }
-            function restartAuto() {
-                startAuto();
+
+            function goToStep(index) {
+                stepIdx = (index + steps.length) % steps.length;
+                track.style.transform = `translateX(-${stepIdx * 100}%)`;
+                setActiveDotClasses();
+                slideStartTime = performance.now();
             }
 
             let startX = 0;
@@ -793,23 +877,25 @@
             viewport.addEventListener("pointerdown", e => {
                 startX = e.clientX;
                 dragging = true;
-                stopAuto();
+                if (progressRaf) cancelAnimationFrame(progressRaf);
             });
+
             window.addEventListener("pointerup", e => {
                 if (!dragging) return;
                 dragging = false;
                 const diff = e.clientX - startX;
-                if (diff < -40) stepIdx = (stepIdx + 1) % steps.length;
-                else if (diff > 40) stepIdx = (stepIdx - 1 + steps.length) % steps.length;
-                updateHow();
-                startAuto();
+                if (diff < -40) goToStep(stepIdx + 1);
+                else if (diff > 40) goToStep(stepIdx - 1);
+                else slideStartTime = performance.now();
+                progressRaf = requestAnimationFrame(animateProgress);
             });
 
-            updateHow();
-            startAuto();
+            setActiveDotClasses();
+            slideStartTime = performance.now();
+            progressRaf = requestAnimationFrame(animateProgress);
         }
 
-        // Drag-to-scroll helper for horizontal sliders (Catalog & Blog)
+        // Drag-to-scroll helper for Blog slider
         function enableDragScroll(el) {
             let isDown = false, startX = 0, scrollLeft = 0;
             el.addEventListener("mousedown", e => {
@@ -889,9 +975,11 @@
         function toggleSocialWidget() {
             const orbit = document.getElementById("social-orbit");
             const btn = document.getElementById("w-main-btn");
+            const helpBtn = document.getElementById("w-help-btn");
             const isOpen = orbit.classList.toggle("open");
             btn.classList.toggle("active", isOpen);
             btn.textContent = isOpen ? "✕" : "💬";
+            helpBtn.classList.toggle("hidden-help", isOpen);
         }
 
         function toggleNav() {
@@ -899,11 +987,11 @@
         }
 
         renderSliderCards();
+        initContinuousCatalogScroll();
         initHowSlider();
         drawReviews();
         drawBlog();
         initSequentialFaqScroll();
-        enableDragScroll(document.getElementById("cards-slider"));
         enableDragScroll(document.getElementById("blog-slider"));
     </script>
 </body>
