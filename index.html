@@ -117,7 +117,7 @@
             padding: 4px 12px; border-radius: 14px; font-size: 13px; font-weight: 500;
         }
 
-        /* How to Order Swipeable Slider */
+        /* How to Order Swipeable + Auto Slider */
         .how-sec { padding: 45px 0 20px; }
         .how-slider-viewport {
             overflow: hidden; max-width: 760px; margin: 0 auto 14px;
@@ -125,7 +125,7 @@
         }
         .how-slider-viewport:active { cursor: grabbing; }
         .how-track {
-            display: flex; transition: transform 0.32s ease;
+            display: flex; transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .how-slide {
             min-width: 100%; background: var(--bg-rose); border: 1px solid var(--border-soft);
@@ -136,25 +136,14 @@
         .dots-row { display: flex; justify-content: center; gap: 8px; }
         .dot-btn {
             width: 8px; height: 8px; border-radius: 50%; border: none;
-            background: #d8c7c7; cursor: pointer; padding: 0; transition: 0.2s;
+            background: #d8c7c7; cursor: pointer; padding: 0; transition: 0.25s;
         }
         .dot-btn.active { background: var(--rose-btn); width: 20px; border-radius: 6px; }
 
-        /* Catalog Horizontal Slider */
+        /* Catalog Horizontal Slider (without top filter buttons) */
         .catalog-sec { padding: 45px 0 25px; }
         .dynamic-banner-title {
-            text-align: center; font-size: 21px; margin-bottom: 18px; min-height: 54px;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .filter-pills {
-            display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px;
-        }
-        .pill-btn {
-            background: #fff; border: 1px solid var(--border-soft); color: var(--text-main);
-            padding: 7px 15px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: 0.2s;
-        }
-        .pill-btn.active, .pill-btn:hover {
-            background: var(--rose-btn); color: #fff; border-color: var(--rose-btn);
+            text-align: center; font-size: 21px; margin-bottom: 22px;
         }
 
         .cards-slider {
@@ -260,7 +249,7 @@
         .faq-box.open .faq-panel { max-height: 220px; padding-bottom: 15px; }
         .faq-box.open .faq-plus { transform: rotate(45deg); }
 
-        /* Occasion / Demo Modal View */
+        /* Occasion Modal View */
         .occasion-modal {
             display: none; position: fixed; inset: 0; z-index: 300;
             background: var(--bg-page); overflow-y: auto; padding: 20px 18px 60px;
@@ -275,25 +264,85 @@
             background: #fff; border: 1px solid var(--border-soft); color: var(--text-main);
             padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;
         }
+        .filter-pills {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px;
+        }
+        .pill-btn {
+            background: #fff; border: 1px solid var(--border-soft); color: var(--text-main);
+            padding: 7px 15px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: 0.2s;
+        }
+        .pill-btn.active, .pill-btn:hover {
+            background: var(--rose-btn); color: #fff; border-color: var(--rose-btn);
+        }
         .modal-grid {
             max-width: 1120px; margin: 0 auto;
             display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px;
         }
 
-        /* Floating Widget */
-        .widget-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 200; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-        .widget-drawer { display: none; flex-direction: column; gap: 8px; }
-        .widget-drawer.open { display: flex; }
-        .w-btn {
-            width: 44px; height: 44px; border-radius: 50%; background: #fff;
-            border: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: center;
-            text-decoration: none; color: var(--text-main); font-size: 12px; font-weight: 700;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        /* Animated Radial Contact Widget (FB, IG, WA, TG + Help) */
+        .widget-wrap {
+            position: fixed; bottom: 22px; right: 20px; z-index: 200;
+            width: 54px; height: 118px;
         }
+        .social-orbit {
+            position: absolute; bottom: 64px; right: 0;
+            width: 54px; height: 54px; pointer-events: none;
+        }
+        .social-orbit.open { pointer-events: auto; }
+
+        .s-btn {
+            position: absolute; top: 5px; left: 5px;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: #fff; border: 1.5px solid #e2c2c2;
+            color: var(--rose-text); text-decoration: none;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1);
+            opacity: 0; transform: translate(0, 0) scale(0.35);
+            transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease, background 0.2s;
+        }
+        .s-btn svg { width: 20px; height: 20px; fill: currentColor; }
+        .s-btn:hover { background: var(--bg-rose); transform: scale(1.06); }
+
+        /* Radial fan-out positions when open */
+        .social-orbit.open .s-fb {
+            opacity: 1;
+            transform: translate(0px, -60px) scale(1);
+            transition-delay: 0.03s;
+        }
+        .social-orbit.open .s-ig {
+            opacity: 1;
+            transform: translate(-56px, -24px) scale(1);
+            transition-delay: 0.07s;
+        }
+        .social-orbit.open .s-wa {
+            opacity: 1;
+            transform: translate(-56px, 34px) scale(1);
+            transition-delay: 0.11s;
+        }
+        .social-orbit.open .s-tg {
+            opacity: 1;
+            transform: translate(0px, 60px) scale(1);
+            transition-delay: 0.15s;
+        }
+
         .w-main {
-            width: 52px; height: 52px; border-radius: 50%; border: none;
-            background: var(--rose-btn); color: #fff; font-size: 20px; cursor: pointer;
+            position: absolute; bottom: 64px; right: 0;
+            width: 54px; height: 54px; border-radius: 50%; border: none;
+            background: var(--rose-btn); color: #fff; font-size: 22px; cursor: pointer;
             box-shadow: 0 6px 16px rgba(197, 132, 132, 0.35);
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.28s ease, background 0.2s;
+        }
+        .w-main:hover { background: var(--rose-btn-hover); }
+        .w-main.active { transform: rotate(90deg); }
+
+        .w-help {
+            position: absolute; bottom: 0; right: 0;
+            width: 54px; height: 54px; border-radius: 50%;
+            background: var(--rose-btn); color: #fff; text-decoration: none;
+            font-size: 22px; font-weight: 500;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 6px 16px rgba(197, 132, 132, 0.3);
         }
 
         footer { text-align: center; padding: 22px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-soft); }
@@ -376,7 +425,7 @@
         </div>
     </section>
 
-    <!-- Swipeable "Ինչպես պատվիրել հրավիրատոմս" Slider -->
+    <!-- Swipeable + Auto Slider: Ինչպես պատվիրել հրավիրատոմս -->
     <section class="how-sec" id="how-to-order">
         <div class="container">
             <h2 class="sec-heading">ԻՆՉՊԵ՞Ս ՊԱՏՎԻՐԵԼ ՀՐԱՎԻՐԱՏՈՄՍ</h2>
@@ -387,20 +436,10 @@
         </div>
     </section>
 
-    <!-- Horizontal Slider "Վեբ հրավիրատոմսերի օրինակներ" -->
+    <!-- Horizontal Slider: Վեբ հրավիրատոմսերի օրինակներ (առանց վերևի ֆիլտրի կոճակների) -->
     <section class="catalog-sec" id="catalog">
         <div class="container">
-            <h2 class="dynamic-banner-title" id="catalog-banner">ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐԻ ՕՐԻՆԱԿՆԵՐ</h2>
-
-            <div class="filter-pills" id="filter-pills">
-                <button class="pill-btn active" onclick="selectCategory('all', 'ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐԻ ՕՐԻՆԱԿՆԵՐ', this)">Բոլորը</button>
-                <button class="pill-btn" onclick="selectCategory('wedding', 'ՀԱՐՍԱՆԵԿԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՈՃԱԿԱՆ ԵՎ ՅՈՒՐՕՐԻՆԱԿ ԴԻԶԱՅՆՈՎ', this)">Հարսանիք</button>
-                <button class="pill-btn" onclick="selectCategory('birthday', 'ԾՆՆԴՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ԱՆՀԱՏԱԿԱՆՈՒԹՅՈՒՆ ՁԵՐ ՏՈՆԻ ՀԱՄԱՐ', this)">Ծնունդ</button>
-                <button class="pill-btn" onclick="selectCategory('christening', 'ՄԿՐՏՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՆՈՒՐԲ ԵՎ ԱՆՀԱՏԱԿԱՆ ԴԻԶԱՅՆՈՎ', this)">Մկրտություն</button>
-                <button class="pill-btn" onclick="selectCategory('engagement', 'ՆՇԱՆԱԴՐՈՒԹՅԱՆ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՍԻՐՈ ՊԱՏՄՈՒԹՅՈՒՆ ԱՌԱՋԻՆ ՔԱՅԼԸ', this)">Նշանադրություն</button>
-                <button class="pill-btn" onclick="selectCategory('corporate', 'ԿՈՐՊՈՐԱՏԻՎ ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ՁԵՐ ՄԻՋՈՑԱՌՄԱՆ ՀԱՄԱՐ', this)">Կորպորատիվ</button>
-            </div>
-
+            <h2 class="dynamic-banner-title">ՎԵԲ ՀՐԱՎԻՐԱՏՈՄՍԵՐԻ ՕՐԻՆԱԿՆԵՐ</h2>
             <div class="cards-slider" id="cards-slider"></div>
         </div>
     </section>
@@ -427,7 +466,7 @@
         </div>
     </section>
 
-    <!-- FAQ (Sequential auto-open when scrolling down) -->
+    <!-- FAQ Sequential Auto-Open on Scroll -->
     <section class="faq-sec container" id="faq">
         <h2 class="sec-heading">ՀԱՃԱԽ ՏՐՎՈՂ ՀԱՐՑԵՐ</h2>
 
@@ -480,7 +519,7 @@
         </div>
     </section>
 
-    <!-- Dedicated Occasion View (opens when clicking an occasion or category) -->
+    <!-- Dedicated Occasion View -->
     <div class="occasion-modal" id="occasion-modal">
         <div class="modal-top">
             <button class="btn-back" onclick="closeOccasionPage()">← Հետ գլխավոր էջ</button>
@@ -497,13 +536,25 @@
         <div class="modal-grid" id="modal-grid"></div>
     </div>
 
+    <!-- Animated Contact Widget (FB, IG, WA, TG + Help) -->
     <div class="widget-wrap">
-        <div class="widget-drawer" id="widget-drawer">
-            <a href="https://wa.me/37400000000" target="_blank" class="w-btn">WA</a>
-            <a href="https://t.me/ՔՈ_USERNAME" target="_blank" class="w-btn">TG</a>
-            <a href="https://instagram.com/ՔՈ_INSTAGRAM" target="_blank" class="w-btn">IG</a>
+        <div class="social-orbit" id="social-orbit">
+            <a href="https://facebook.com/ՔՈ_FACEBOOK" target="_blank" class="s-btn s-fb" title="Facebook" aria-label="Facebook">
+                <svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.2h2.8V22h3.2z"/></svg>
+            </a>
+            <a href="https://instagram.com/ՔՈ_INSTAGRAM" target="_blank" class="s-btn s-ig" title="Instagram" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.6-.1 4.8-.1zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9z"/></svg>
+            </a>
+            <a href="https://wa.me/37400000000" target="_blank" class="s-btn s-wa" title="WhatsApp" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.1L2.2 22l5.02-1.32A9.93 9.93 0 0 0 12.04 22c5.52 0 10-4.48 10-10s-4.48-10-10-10zm5.82 14.1c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.08.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.32 2.39 1.47.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.08.12.08.7-.16 1.38z"/></svg>
+            </a>
+            <a href="https://t.me/ՔՈ_USERNAME" target="_blank" class="s-btn s-tg" title="Telegram" aria-label="Telegram">
+                <svg viewBox="0 0 24 24"><path d="M21.5 4.6 2.9 11.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.8-1.3-1.4z"/></svg>
+            </a>
         </div>
-        <button class="w-main" onclick="document.getElementById('widget-drawer').classList.toggle('open')">💬</button>
+
+        <button class="w-main" id="w-main-btn" onclick="toggleSocialWidget()" aria-label="Կապ">💬</button>
+        <a href="#faq" class="w-help" title="Հարցեր">?</a>
     </div>
 
     <footer>
@@ -648,27 +699,18 @@
             `;
         }
 
-        function renderSliderCards(cat = "all") {
+        function renderSliderCards() {
             const slider = document.getElementById("cards-slider");
             slider.innerHTML = "";
-            const list = cat === "all" ? invitations : invitations.filter(x => x.category === cat);
-            list.forEach(item => {
+            invitations.forEach(item => {
                 const div = document.createElement("div");
                 div.className = "inv-card";
                 div.innerHTML = buildCardHTML(item);
                 slider.appendChild(div);
             });
-            slider.scrollLeft = 0;
         }
 
-        function selectCategory(cat, bannerText, btnEl) {
-            document.getElementById("catalog-banner").textContent = bannerText;
-            document.querySelectorAll("#filter-pills .pill-btn").forEach(b => b.classList.remove("active"));
-            if (btnEl) btnEl.classList.add("active");
-            renderSliderCards(cat);
-        }
-
-        // Occasion dedicated view (as in the 38s video when selecting an occasion)
+        // Occasion dedicated view
         function openOccasionPage(cat, titleText) {
             const modal = document.getElementById("occasion-modal");
             document.getElementById("modal-title").textContent = titleText;
@@ -705,7 +747,7 @@
             document.body.style.overflow = "";
         }
 
-        // Swipeable "How to order" slider with touch + pointer drag
+        // Auto + Swipeable "How to order" slider
         let stepIdx = 0;
         function initHowSlider() {
             const track = document.getElementById("how-track");
@@ -725,9 +767,24 @@
                 steps.forEach((_, i) => {
                     const b = document.createElement("button");
                     b.className = `dot-btn ${i === stepIdx ? "active" : ""}`;
-                    b.onclick = () => { stepIdx = i; updateHow(); };
+                    b.onclick = () => { stepIdx = i; updateHow(); restartAuto(); };
                     dots.appendChild(b);
                 });
+            }
+
+            let autoTimer = null;
+            function startAuto() {
+                stopAuto();
+                autoTimer = setInterval(() => {
+                    stepIdx = (stepIdx + 1) % steps.length;
+                    updateHow();
+                }, 3500);
+            }
+            function stopAuto() {
+                if (autoTimer) clearInterval(autoTimer);
+            }
+            function restartAuto() {
+                startAuto();
             }
 
             let startX = 0;
@@ -736,6 +793,7 @@
             viewport.addEventListener("pointerdown", e => {
                 startX = e.clientX;
                 dragging = true;
+                stopAuto();
             });
             window.addEventListener("pointerup", e => {
                 if (!dragging) return;
@@ -744,9 +802,11 @@
                 if (diff < -40) stepIdx = (stepIdx + 1) % steps.length;
                 else if (diff > 40) stepIdx = (stepIdx - 1 + steps.length) % steps.length;
                 updateHow();
+                startAuto();
             });
 
             updateHow();
+            startAuto();
         }
 
         // Drag-to-scroll helper for horizontal sliders (Catalog & Blog)
@@ -826,11 +886,19 @@
             observer.observe(faqSec);
         }
 
+        function toggleSocialWidget() {
+            const orbit = document.getElementById("social-orbit");
+            const btn = document.getElementById("w-main-btn");
+            const isOpen = orbit.classList.toggle("open");
+            btn.classList.toggle("active", isOpen);
+            btn.textContent = isOpen ? "✕" : "💬";
+        }
+
         function toggleNav() {
             document.getElementById("drawer-nav").classList.toggle("open");
         }
 
-        renderSliderCards("all");
+        renderSliderCards();
         initHowSlider();
         drawReviews();
         drawBlog();
